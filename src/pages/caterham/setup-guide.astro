@@ -1,0 +1,877 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AuthorPanel from '../../components/AuthorPanel.astro';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Caterham Seven Suspension Setup Guide",
+  "description": "Simon Rogers' method for setting up a Caterham Seven: sump clearance, ride height and rake, corner weights, alignment figures and baseline damper settings for Nitron and Penske kits.",
+  "url": "https://toofasttorace.com/caterham/setup-guide/",
+  "image": "https://toofasttorace.com/images/caterham-setup-guide-measuring-points.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Simon Rogers"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Too Fast To Race"
+  },
+  "about": "Caterham Seven suspension setup: ride height, rake, corner weights, alignment and damper settings"
+};
+
+const faqData = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What sump clearance should a Caterham Seven run?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "70mm under the sump for track use and 80mm for road use. Set this first; everything else in the setup follows from it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much rake should a Caterham Seven have?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Point B, on the lower chassis rail just in front of the rear wing mount, should read 5 to 10mm more than Point A, where the lower chassis skin changes from a rounded to a square edge. Set the same rake on both sides. On higher powered cars, work towards the lower end of that range."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What ride height should a Caterham read at Point A?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depending on sump type, 125 to 145mm at Point A on a track setting with 70mm under the sump. A road setting, with 80mm under the sump, reads approximately 10mm higher throughout."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What alignment settings should a Caterham Seven run?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As a starting point for road use: -1.5 degrees camber front and rear (the rear is dependent on the de Dion ear), as much caster as is available, front toe 0.0mm (parallel) and rear toe 1 to 1.5mm toe-in each side. These figures change with tyre choice and with the move from road to track."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should a Caterham be corner weighted diagonally?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That is the main school of thought, but not how Simon Rogers sets up a Seven. He sets sump clearance, equalises the front corner weights with the driver in the car, ignores the rear corner weights and sets the same rake on both sides. If one front wheel locks first under braking, he adds a turn of preload to that wheel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are good starting damper settings for Nitron on a Caterham?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Counting back from full hard on the Nitron 1-way: road -8 front and -16 rear; track -6 front and -14 rear."
+      }
+    }
+  ]
+};
+---
+
+<Layout title="Caterham Seven Setup Guide | Ride Height, Rake & Damper Settings | Too Fast To Race" description="Simon Rogers' Caterham Seven setup method: 70mm sump clearance for track, 80mm for road, 5–10mm of rake, alignment figures and Nitron and Penske damper settings.">
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqData)} />
+
+  <!-- Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="stripe-accent"></span>
+      <h1>Caterham Seven <span class="text-green">Setup Guide</span></h1>
+      <p class="hero-subtitle">Ride height, rake, alignment and damper settings for the Caterham Seven — a working method, and a starting point you can trust.</p>
+      <p class="hero-byline">By Simon Rogers</p>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section class="content-intro">
+    <div class="container">
+      <div class="intro-content">
+        <h2>A Starting Point, <span class="text-green">Not a Final Answer</span></h2>
+        <p>The figures in this guide are a considered starting point, not a final answer. They will shift with tyre choice, circuit, surface, driver preference and how the car is used. What matters more than any single figure is the method: set the car up the same way every time, change one thing at a time, and keep a record of what you did.</p>
+        <p>The damper settings at the end are baselines for the <a href="/caterham/suspension/">Nitron and Penske kits</a> we supply for the Seven.</p>
+
+        <nav class="guide-contents" aria-label="Contents">
+          <span class="contents-label">On this page</span>
+          <ul>
+            <li><a href="#before">Before you start</a></li>
+            <li><a href="#ride-height">Ride height and rake</a></li>
+            <li><a href="#corner-weights">Setting up with corner weights</a></li>
+            <li><a href="#alignment">Alignment settings</a></li>
+            <li><a href="#dampers">Damper settings</a></li>
+            <li><a href="#record">Record your setup</a></li>
+            <li><a href="#faq">Common questions</a></li>
+          </ul>
+        </nav>
+
+        <div class="guide-download">
+          <div class="download-text">
+            <span class="download-label">Take it with you</span>
+            <p>The full guide as a printable PDF, with a setup record sheet — useful in the garage, or at the circuit where there is no signal.</p>
+          </div>
+          <a href="/downloads/caterham-setup-guide.pdf" class="btn btn-outline" target="_blank" rel="noopener">Download PDF</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before You Start -->
+  <section class="guide-section alt" id="before">
+    <div class="container">
+      <div class="section-header">
+        <span class="stripe-accent"></span>
+        <h2>Before You <span class="text-green">Start</span></h2>
+      </div>
+
+      <div class="article-body">
+        <ul class="guide-list">
+          <li>A tape measure.</li>
+          <li>A block of wood or similar cut to 70mm for a track setting, or 80mm for a road setting. This saves a great deal of time and a lot of crawling about later.</li>
+          <li>A flat, level surface — a garage floor is fine, a sloping driveway is not.</li>
+          <li>Someone to sit in the car, or ballast of a similar weight. A few sacks of spuds will do.</li>
+        </ul>
+        <p>You will have space to adjust the front dampers without removing the wheel. At the rear it is likely you will need to keep taking the wheels off to reach the spring preload.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ride Height and Rake -->
+  <section class="guide-section" id="ride-height">
+    <div class="container">
+      <div class="section-header">
+        <span class="stripe-accent"></span>
+        <h2>Ride Height <span class="text-green">and Rake</span></h2>
+        <p>Sump clearance is the starting point for the whole setup. Set it first and everything else follows from it.</p>
+      </div>
+
+      <div class="article-body">
+        <h3>How much sump clearance?</h3>
+        <p>Use <strong>70mm for track use</strong> and <strong>80mm for road use</strong>.</p>
+        <p>Place the block under the front of the sump pan. Adjust the height of the car at the spring platform: compress the spring further to raise the car, and slacken it off to lower the car. Which way the platform turns to do that depends on how the damper is mounted, so work by what the spring is doing rather than by up or down. Wind it until the block just fits underneath. It is best to jack the car up to do this so the suspension is unloaded. It can be tedious, but stick with it.</p>
+        <p>As a guide, 6mm of thread on the front spring platform gives roughly 10mm of ride height at the front, and 8mm of thread at the rear will lift the rear by around 10mm.</p>
+
+        <figure class="guide-figure">
+          <figcaption>Where to measure</figcaption>
+          <img src="/images/caterham-setup-guide-measuring-points.jpg" alt="Caterham Seven side view showing measuring Point A on the lower chassis skin and Point B on the lower chassis rail in front of the rear wing" width="901" height="350" loading="lazy" />
+          <p class="figure-note">Point A — lower chassis skin, where the rounded edge becomes square. Point B — lower chassis rail, just in front of the rear wing mount.</p>
+        </figure>
+
+        <h3>Point A and Point B</h3>
+        <p>With the sump clearance set, measure from the chassis at Point A down to the floor. This is where the lower chassis skin changes from a rounded to a square edge. Use the square edge — it gives a far more accurate reading against the tape.</p>
+        <p>Depending on your sump type you should see a figure of <strong>125–145mm at Point A</strong> on a track setting. A road setting, with 80mm under the sump, will read approximately 10mm higher throughout.</p>
+        <p>Now measure from the lower chassis rail to the floor at Point B, just in front of the rear wings where they meet the chassis. This measurement should be <strong>5–10mm greater than Point A</strong>. On higher powered cars, work towards the lower end of that range.</p>
+
+        <h3>Working through it</h3>
+        <p>This has to be done with you, and any usual passenger, sitting in the car — so you will need help. Expect to go round in circles a few times; three to five cycles is normal in my experience, adding or removing preload on the relevant springs as you go. Bear in mind that adding height at the rear will also add roughly half that value to your front measurement, and the same applies in reverse. Move in small steps and do not go too far in one go.</p>
+        <p>If you are working alone, a reliable rule of thumb is to set the car to its 10mm of rake, equal on both sides, then add four full turns on the driver's side rear damper adjuster ring to compress that spring. You will not be far off.</p>
+
+        <h3>Settling the car</h3>
+        <p>Every time you drop the car back onto its dampers, jump up and down on the wishbones and on the boot, and roll the car back and forth — exactly as you would after a session on track. Suspension that has not been settled will give you a measurement you cannot repeat.</p>
+
+        <div class="guide-note">
+          <span class="note-label">Why this method works</span>
+          <p>I have been setting my own car up to the rake described here for more than twenty-five years of sprinting, and I consider it a well balanced car. I used this method alone until 2012, when I bought a set of corner weight scales. Measured against the scales, it proved to be remarkably accurate — which is why it is still the method I recommend to customers working at home.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Corner Weights -->
+  <section class="guide-section alt" id="corner-weights">
+    <div class="container">
+      <div class="section-header">
+        <span class="stripe-accent"></span>
+        <h2>Setting Up With <span class="text-green">Corner Weights</span></h2>
+      </div>
+
+      <div class="article-body">
+        <p>If you are working with corner weight scales there are two real schools of thought, the main one being to balance the car diagonally. I do not personally like a Caterham set up that way.</p>
+        <p>My method starts in the same place — sump clearance. From there, instead of setting ride heights at the front, I equal the front corner weights with the driver in the car. I then check the height at Point A on both sides, and you will find there may be up to 3mm difference between them. That is fine.</p>
+        <p>I then ignore the rear corner weights altogether, and simply make sure the rake is the same on both sides.</p>
+
+        <div class="guide-note">
+          <span class="note-label">For example</span>
+          <p>70mm under the sump, and 135kg on each front wheel. At Point A I read 130mm on one side and 133mm on the other. I then set Point B to 138mm and 141mm respectively — the same rake each side. The rear weights are ignored.</p>
+        </div>
+
+        <p>From there the car goes out and gets driven. If one front wheel locks before the other under braking, I add a turn of preload to the locking wheel before the next run, and that will probably sort it. If it is still locking, add another turn.</p>
+        <p>Effectively, I am not interested in what the maths says. All I want is real world balance, and setting the car up this way allows for maximum braking stability.</p>
+        <p>If you have scales, our free <a href="/corner-weights/">corner weight calculator</a> works out the splits and the correction for each corner on your phone.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alignment -->
+  <section class="guide-section" id="alignment">
+    <div class="container">
+      <div class="section-header">
+        <span class="stripe-accent"></span>
+        <h2>Alignment <span class="text-green">Settings</span></h2>
+        <p>A good starting point for road use. They will change for you, and they will certainly change with tyre choice and with the move from road to track.</p>
+      </div>
+
+      <div class="article-body">
+        <div class="table-scroll">
+          <table class="setup-table">
+            <thead>
+              <tr>
+                <th>Setting</th>
+                <th>Front</th>
+                <th>Rear</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Camber</td>
+                <td>-1.5°</td>
+                <td>-1.5° (dependent on the de Dion ear)</td>
+              </tr>
+              <tr>
+                <td>Caster</td>
+                <td>As much as is available</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Toe</td>
+                <td>0.0mm (parallel)</td>
+                <td>1 to 1.5mm toe-in each side</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="guide-note">
+          <span class="note-label">Record it — StringAlignPro</span>
+          <p>Alignment is only useful if you can repeat it. <a href="https://stringalignpro.racetracs.com" target="_blank" rel="noopener">StringAlign Pro</a> walks you through a string alignment properly and, more importantly, keeps a record of every measurement you take — so next time you can see exactly what you changed and what it did. Search for StringAlignPro on the App Store or Google Play.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Damper Settings -->
+  <section class="guide-section alt" id="dampers">
+    <div class="container">
+      <div class="section-header">
+        <span class="stripe-accent"></span>
+        <h2>Damper <span class="text-green">Settings</span></h2>
+        <p>Always count back from full hard. Wind the adjuster fully in, then count clicks back out to the figure shown. Check both sides match before you drive the car.</p>
+      </div>
+
+      <div class="article-body">
+        <h3>Nitron 1-way (<a href="/caterham/nitron-ntr-r1/">NTR R1</a>)</h3>
+        <div class="table-scroll">
+          <table class="setup-table">
+            <thead>
+              <tr>
+                <th>Use</th>
+                <th>Front</th>
+                <th>Rear</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Road</td>
+                <td>-8</td>
+                <td>-16</td>
+              </tr>
+              <tr>
+                <td>Track</td>
+                <td>-6</td>
+                <td>-14</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3-way dampers (<a href="/caterham/nitron-ntr-r3/">Nitron NTR R3</a> and <a href="/caterham/penske-8700-3-way/">Penske 8700</a>)</h3>
+        <div class="table-scroll">
+          <table class="setup-table">
+            <thead>
+              <tr>
+                <th>Damper</th>
+                <th>Position</th>
+                <th>Low-speed comp.</th>
+                <th>High-speed comp.</th>
+                <th>Rebound</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Nitron 3-way</td>
+                <td>Front</td>
+                <td>-6</td>
+                <td>-8</td>
+                <td>-8</td>
+              </tr>
+              <tr>
+                <td>Nitron 3-way</td>
+                <td>Rear</td>
+                <td>-10</td>
+                <td>-12</td>
+                <td>-12</td>
+              </tr>
+              <tr>
+                <td>Penske 3-way</td>
+                <td>Front</td>
+                <td>-4</td>
+                <td>+10</td>
+                <td>-40</td>
+              </tr>
+              <tr>
+                <td>Penske 3-way</td>
+                <td>Rear</td>
+                <td>-12</td>
+                <td>+8</td>
+                <td>-40</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>For any other multi-way damper, specific settings are supplied with the kit and developed around your car and its intended use. If you are unsure what each adjuster is doing, <a href="/damper-adjustment-explained/">damper adjustment explained</a> covers it in plain terms.</p>
+
+        <div class="guide-note">
+          <span class="note-label">Torque settings — SevenSense</span>
+          <p>Before anything comes apart, or goes back together, check the figure. <a href="https://sevensense.racetracs.com" target="_blank" rel="noopener">SevenSense</a> carries the Caterham torque settings in one place, so you are not guessing on suspension fasteners or hunting through a manual on a garage floor. Search for SevenSense on the App Store or Google Play.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Record -->
+  <section class="guide-section" id="record">
+    <div class="container">
+      <div class="section-header">
+        <span class="stripe-accent"></span>
+        <h2>Record <span class="text-green">Your Setup</span></h2>
+      </div>
+
+      <div class="article-body">
+        <p>Write it down before you drive. A setup you cannot repeat is a setup you cannot develop. The best way to keep this record is in StringAlignPro, which will produce a far more professional and complete output than a paper sheet.</p>
+        <p>If you would rather work on paper, the <a href="/downloads/caterham-setup-guide.pdf" target="_blank" rel="noopener">PDF version of this guide</a> ends with a record sheet covering tyres, sump clearance, Point A and Point B, camber, caster, toe, damper settings, spring rates and tyre pressures.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="guide-section alt" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="stripe-accent"></span>
+        <h2>Common Questions</h2>
+      </div>
+
+      <div class="article-body faq">
+        <h3>What sump clearance should a Caterham Seven run?</h3>
+        <p>70mm under the sump for track use and 80mm for road use. Set this first; everything else in the setup follows from it.</p>
+
+        <h3>How much rake should a Caterham Seven have?</h3>
+        <p>Point B, on the lower chassis rail just in front of the rear wing mount, should read 5–10mm more than Point A, where the lower chassis skin changes from a rounded to a square edge. Set the same rake on both sides. On higher powered cars, work towards the lower end of that range.</p>
+
+        <h3>What ride height should a Caterham read at Point A?</h3>
+        <p>Depending on sump type, 125–145mm at Point A on a track setting with 70mm under the sump. A road setting, with 80mm under the sump, reads approximately 10mm higher throughout.</p>
+
+        <h3>What alignment settings should a Caterham Seven run?</h3>
+        <p>As a starting point for road use: -1.5° camber front and rear (the rear is dependent on the de Dion ear), as much caster as is available, front toe 0.0mm (parallel) and rear toe 1 to 1.5mm toe-in each side. These figures change with tyre choice and with the move from road to track.</p>
+
+        <h3>Should a Caterham be corner weighted diagonally?</h3>
+        <p>That is the main school of thought, but it is not how I set up a Seven. I set sump clearance, equal the front corner weights with the driver in the car, ignore the rear corner weights and set the same rake on both sides. If one front wheel locks first under braking, I add a turn of preload to that wheel.</p>
+
+        <h3>What are good starting damper settings for Nitron on a Caterham?</h3>
+        <p>Counting back from full hard on the Nitron 1-way: road -8 front and -16 rear; track -6 front and -14 rear.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Author -->
+  <section class="author-section">
+    <div class="container">
+      <AuthorPanel />
+    </div>
+  </section>
+
+  <!-- Internal Links -->
+  <section class="related-content">
+    <div class="container">
+      <div class="section-header">
+        <span class="stripe-accent"></span>
+        <h2>Related Expertise</h2>
+      </div>
+      <div class="related-grid">
+        <a href="/caterham/suspension/" class="related-card">
+          <h3>Caterham Suspension Kits</h3>
+          <p>Nitron and Penske coilover kits for the Seven, specified for your car rather than sold off a shelf.</p>
+          <span class="related-link">Read More →</span>
+        </a>
+        <a href="/caterham/suspension-buyers-guide/" class="related-card">
+          <h3>Caterham Buyer's Guide</h3>
+          <p>Every kit explained and priced, with an honest view on which one your car actually justifies.</p>
+          <span class="related-link">Read More →</span>
+        </a>
+        <a href="/caterham/nitron-ntr-r1/" class="related-card">
+          <h3>Nitron NTR R1 Kit</h3>
+          <p>The right answer for the overwhelming majority of fast road and track day Sevens.</p>
+          <span class="related-link">Read More →</span>
+        </a>
+        <a href="/damper-adjustment-explained/" class="related-card">
+          <h3>Damper Adjustment Explained</h3>
+          <p>What bump and rebound actually do, and how to set dampers from a baseline.</p>
+          <span class="related-link">Read More →</span>
+        </a>
+        <a href="/corner-weights/" class="related-card">
+          <h3>Corner Weight Calculator</h3>
+          <p>A free app for your phone: enter four scale readings and get the splits and corrections.</p>
+          <span class="related-link">Read More →</span>
+        </a>
+        <a href="/caterham/" class="related-card">
+          <h3>Caterham Specialist</h3>
+          <p>Over 30 years owning, racing and developing Caterham Sevens, from kits and setup to complete builds.</p>
+          <span class="related-link">Read More →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Car Not Doing What You Want?</h2>
+        <p>The numbers in this guide are the beginning of the conversation, not the end of it. A description of what the car is doing under you is often worth more than any measurement.</p>
+        <a href="/contact/" class="btn btn-primary">Talk It Through</a>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  /* Page Hero */
+  .page-hero {
+    padding: calc(80px + var(--space-xl)) 0 var(--space-lg);
+    background: var(--tftr-darker);
+    border-bottom: 1px solid rgba(92, 184, 92, 0.2);
+  }
+
+  .hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--tftr-grey-light);
+    max-width: 65ch;
+    margin-top: var(--space-sm);
+    line-height: 1.7;
+  }
+
+  .hero-byline {
+    margin-top: var(--space-sm);
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.9rem;
+    color: var(--tftr-green);
+  }
+
+  /* Content Intro */
+  .content-intro {
+    background: var(--tftr-black);
+    padding: var(--space-lg) 0;
+  }
+
+  .intro-content {
+    max-width: 800px;
+  }
+
+  .intro-content h2 {
+    margin-bottom: var(--space-md);
+  }
+
+  .intro-content p {
+    color: var(--tftr-grey-light);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: var(--space-sm);
+  }
+
+  /* Contents */
+  .guide-contents {
+    margin-top: var(--space-md);
+    padding: var(--space-sm) var(--space-md);
+    background: var(--tftr-dark);
+    border-left: 3px solid var(--tftr-green);
+  }
+
+  .contents-label {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--tftr-green);
+    margin-bottom: var(--space-xs);
+  }
+
+  .guide-contents ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .guide-contents a {
+    color: var(--tftr-grey-light);
+    font-size: 0.98rem;
+  }
+
+  .guide-contents a:hover {
+    color: var(--tftr-green);
+  }
+
+/* Download panel */
+  .guide-download {
+    margin-top: var(--space-md);
+    padding: var(--space-md);
+    background: var(--tftr-dark);
+    border: 1px solid rgba(92, 184, 92, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+  }
+
+  .download-label {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--tftr-green);
+    margin-bottom: var(--space-xs);
+  }
+
+  .guide-download p {
+    color: var(--tftr-grey-light);
+    font-size: 1rem !important;
+    line-height: 1.6 !important;
+    margin-bottom: 0 !important;
+    max-width: 45ch;
+  }
+
+  /* Guide sections */
+  .guide-section.alt {
+    background: var(--tftr-darker);
+  }
+
+  .section-header {
+    margin-bottom: var(--space-lg);
+  }
+
+  .section-header p {
+    color: var(--tftr-grey-light);
+    margin-top: var(--space-xs);
+    font-size: 1.1rem;
+  }
+
+  .article-body {
+    max-width: 800px;
+  }
+
+  .article-body h3 {
+    font-size: 1.35rem;
+    margin: var(--space-md) 0 var(--space-xs);
+    color: var(--tftr-white);
+  }
+
+  .article-body h3:first-child {
+    margin-top: 0;
+  }
+
+  .article-body p {
+    color: var(--tftr-grey-light);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: var(--space-sm);
+  }
+
+  .article-body p strong,
+  .article-body li strong {
+    color: var(--tftr-white);
+  }
+
+  .article-body a {
+    color: var(--tftr-green);
+    border-bottom: 1px solid rgba(92, 184, 92, 0.35);
+  }
+
+  .article-body a:hover {
+    border-bottom-color: var(--tftr-green);
+  }
+
+  .lead-line {
+    font-family: var(--font-heading);
+    font-size: 1.5rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--tftr-white) !important;
+    line-height: 1.3 !important;
+  }
+
+  blockquote {
+    border-left: 3px solid var(--tftr-green);
+    padding: var(--space-sm) var(--space-md);
+    margin: var(--space-md) 0;
+    background: var(--tftr-dark);
+  }
+
+  blockquote p {
+    font-family: var(--font-heading);
+    font-size: 1.4rem !important;
+    color: var(--tftr-white) !important;
+    margin-bottom: 0 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.3 !important;
+  }
+
+  /* Lists */
+  .guide-list {
+    max-width: 65ch;
+    margin: 0 0 var(--space-sm) 0;
+    color: var(--tftr-grey-light);
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+
+  .guide-list li {
+    list-style: none;
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .guide-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.85em;
+    width: 10px;
+    height: 2px;
+    background: var(--tftr-green);
+  }
+
+  .guide-list-ordered {
+    counter-reset: step;
+  }
+
+  .guide-list-ordered li {
+    padding-left: 2.2rem;
+  }
+
+  .guide-list-ordered li::before {
+    counter-increment: step;
+    content: counter(step);
+    background: none;
+    width: auto;
+    height: auto;
+    top: 0;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--tftr-green);
+  }
+
+  /* Figures */
+  .guide-figure {
+    margin: var(--space-md) 0;
+    padding: var(--space-md);
+    background: var(--tftr-dark);
+    border: 1px solid rgba(92, 184, 92, 0.2);
+  }
+
+  .guide-figure figcaption {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 0.75rem;
+    color: var(--tftr-green);
+    margin-bottom: var(--space-sm);
+  }
+
+  @media (max-width: 1100px) {
+    .guide-figure-wide {
+      width: 100%;
+    }
+  }
+
+  /* FAQ */
+  .faq h3 {
+    color: var(--tftr-green);
+  }
+
+  /* Related */
+  .related-content {
+    background: var(--tftr-darker);
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+  }
+
+  .related-card {
+    background: var(--tftr-dark);
+    padding: var(--space-md);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .related-card:hover {
+    border-color: rgba(92, 184, 92, 0.3);
+    transform: translateY(-4px);
+  }
+
+  .related-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: var(--space-sm);
+    color: var(--tftr-white);
+  }
+
+  .related-card p {
+    color: var(--tftr-grey-light);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    flex-grow: 1;
+    margin-bottom: var(--space-sm);
+  }
+
+  .related-link {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.9rem;
+    color: var(--tftr-green);
+  }
+
+  /* CTA */
+  .cta-section {
+    background: linear-gradient(135deg, var(--tftr-green-dark), var(--tftr-green));
+    text-align: center;
+  }
+
+  .cta-content h2 {
+    color: var(--tftr-black);
+  }
+
+  .cta-content p {
+    color: rgba(0, 0, 0, 0.7);
+    font-size: 1.25rem;
+    margin: var(--space-sm) auto var(--space-md);
+    max-width: 55ch;
+  }
+
+  .cta-content .btn-primary {
+    background: var(--tftr-black);
+    color: var(--tftr-white);
+  }
+
+  .cta-content .btn-primary:hover {
+    background: var(--tftr-darker);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .related-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .related-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .guide-figure {
+      padding: var(--space-sm);
+    }
+  }
+
+  /* Notes */
+  .guide-note {
+    margin: var(--space-md) 0;
+    padding: var(--space-sm) var(--space-md);
+    background: var(--tftr-dark);
+    border-left: 3px solid var(--tftr-green);
+  }
+
+  .note-label {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--tftr-green);
+    margin-bottom: var(--space-xs);
+  }
+
+  .guide-note p {
+    font-size: 1rem;
+    margin-bottom: 0;
+  }
+
+  .guide-note a {
+    color: var(--tftr-green);
+  }
+
+  /* Figure image */
+  .guide-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .figure-note {
+    font-size: 0.95rem !important;
+    margin: var(--space-xs) 0 0 !important;
+  }
+
+  /* Tables */
+  .table-scroll {
+    overflow-x: auto;
+    margin: var(--space-sm) 0 var(--space-md);
+  }
+
+  .setup-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+  }
+
+  .setup-table th {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.8rem;
+    color: var(--tftr-green);
+    text-align: left;
+    padding: 0.6rem 0.8rem;
+    border-bottom: 2px solid rgba(92, 184, 92, 0.4);
+    white-space: nowrap;
+  }
+
+  .setup-table td {
+    padding: 0.6rem 0.8rem;
+    color: var(--tftr-grey-light);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .setup-table td:first-child {
+    color: var(--tftr-white);
+  }
+</style>
