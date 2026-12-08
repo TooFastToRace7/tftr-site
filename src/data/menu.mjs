@@ -44,7 +44,12 @@ export const menu = [
   { name: 'Guides', links: [
     ['Nitron R1 vs R3 Explained', '/nitron-r1-vs-r3/'],
     ['Damper Adjustment Explained', '/damper-adjustment-explained/'],
+    'Tools & Apps',
     ['Corner Weights App (Free)', '/corner-weights/'],
+    ['RaceTracs: Logbook & Lap Timing', 'https://www.racetracs.com'],
+    ['SpringSpec: Spring Rates', 'https://springspec.com'],
+    ['StringAlign Pro: Wheel Alignment', 'https://stringalignpro.racetracs.com'],
+    ['SevenSense: Caterham Torque Settings', 'https://sevensense.racetracs.com'],
   ] },
   { name: 'About', page: '/about/', links: [
     ['About Simon', '/about/'],

@@ -20,7 +20,7 @@ const { cta } = Astro.props;
           <ul class="dropdown-menu" id={`menu-${i}`}>
             {m.links.map((l) => typeof l === 'string'
               ? <li class="dropdown-label">{l}</li>
-              : <li><a href={l[1]}>{l[0]}</a></li>)}
+              : <li><a href={l[1]} target={l[1].startsWith('http') ? '_blank' : undefined} rel={l[1].startsWith('http') ? 'noopener' : undefined}>{l[0]}</a></li>)}
           </ul>
         </li>
       ) : <li><a href={m.page}>{m.name}</a></li>)}
