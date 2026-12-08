@@ -1,0 +1,105 @@
+---
+import fs from 'node:fs';
+import Layout from '../layouts/Layout.astro';
+import { cars } from '../data/cars.mjs';
+
+// "From" prices are read from each kit page, so they cannot drift apart.
+const from = (page: string) => {
+  const m = fs.readFileSync(`src/pages${page.replace(/\/$/, '')}.astro`, 'utf8').match(/"lowPrice": "([\d.]+)"/);
+  if (!m) throw new Error('No lowPrice on ' + page);
+  return '£' + Number(m[1]).toLocaleString('en-GB');
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toofasttorace.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Suspension by Car", "item": "https://toofasttorace.com/suspension-by-car/" },
+  ],
+};
+---
+
+<Layout title="Suspension by Car: Nitron Kits & Prices | Too Fast To Race" description="Find Nitron suspension for your car. Coilover kits and prices for Porsche, Lotus, BMW, Mazda MX-5, Alpine, Toyota, Subaru, Honda, TVR and Caterham.">
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="stripe-accent"></span>
+      <h1>Suspension <span class="text-green">by Car</span></h1>
+      <p class="hero-subtitle">Choose your car for Nitron coilover kits and prices, and for how we specify suspension around it.</p>
+    </div>
+  </section>
+
+  <section class="cars-section">
+    <div class="container">
+      <p class="cars-intro">Buy a kit to Nitron's standard specification, or have the spring rates and valving specified for your car, tyres and use. See <a href="/engineering-services/">engineering services and prices</a> for what that costs. All prices exclude VAT.</p>
+      <div class="cars-grid">
+        <div class="car-card">
+          <h2>Caterham</h2>
+          <ul>
+            <li><a href="/caterham/suspension/">Nitron and Penske kits and prices</a></li>
+            <li><a href="/caterham/">Caterham specialist</a></li>
+          </ul>
+        </div>
+        {cars.map((c) => (
+          <div class="car-card">
+            <h2>{c.name}</h2>
+            <ul>
+              {c.kits.map((k) => <li><a href={k.page}>{k.name} Nitron kits</a> <span>from {from(k.page)} + VAT</span></li>)}
+              {!c.kits.some((k) => k.page === c.page) && <li><a href={c.page}>{c.name} suspension explained</a></li>}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="cars-intro">Car not listed? <a href="/contact/">Ask Simon</a>. Nitron makes kits for many more.</p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .cars-intro {
+    max-width: 70ch;
+    color: var(--tftr-grey-light);
+  }
+
+  .cars-intro a {
+    color: var(--tftr-green);
+  }
+
+  .cars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 1rem;
+    margin: var(--space-md) 0;
+  }
+
+  .car-card {
+    padding: 1.5rem;
+    background: var(--tftr-darker);
+    border-top: 2px solid var(--tftr-green);
+  }
+
+  .car-card h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.5rem;
+  }
+
+  .car-card ul {
+    list-style: none;
+  }
+
+  .car-card li {
+    padding: 0.35rem 0;
+  }
+
+  .car-card a {
+    color: var(--tftr-green-light);
+  }
+
+  .car-card span {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--tftr-grey-light);
+  }
+</style>

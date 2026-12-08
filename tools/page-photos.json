@@ -670,5 +670,17 @@
 "p-photo-bolt-on-speed.jpg",
 "n-shocks1a.jpg"
 ]
+},
+"suspension-by-car": {
+"kind": "photo",
+"img": "n-porsche-track2.jpg",
+"fx": 60,
+"fy": 55,
+"cap": "",
+"strip": [
+"k-ntclo031r3-frs-01.jpg",
+"k-ntcbm014r3-01.jpg",
+"k-ntcto012r3-03.jpg"
+]
 }
 }

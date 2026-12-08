@@ -1,5 +1,6 @@
 // Runs at the end of every `astro build`, whichever build command is used.
 // Adds the header and strip photos to the inner pages and the trackside tool to Damper Adjustment Explained.
+import { allKits, cars } from '../src/data/cars.mjs';
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 export default function finish() {
@@ -21,6 +22,17 @@ export default function finish() {
       s = s.slice(0, at) + strip + s.slice(at);
       fs.writeFileSync(f, s);
     }
+    // The homepage gets the same menu and footer as the Caterham page, and the kit price links.
+    const hf = path.join(dist, 'index.html'), src = fs.readFileSync(path.join(dist, 'caterham/index.html'), 'utf8');
+    let home = fs.readFileSync(hf, 'utf8');
+    const swap = (re, text, what) => { if (!re.test(home) || !text) throw new Error('homepage: no ' + what); home = home.replace(re, () => text); };
+    for (const t of ['header', 'footer']) {
+      const re = new RegExp(`<${t} class="site-${t}"[^>]*>[\\s\\S]*?</${t}>`);
+      swap(re, (src.match(re) || [])[0], t);
+    }
+    swap(/<!--KITS--><!--\/KITS-->/, allKits.map((k) => `<a href="${k.page}">${k.name.replace('&', '&amp;')}</a>`).join('\n      '), 'kit links');
+    swap(/\/\*CARS\*\/\[\]\/\*END\*\//, JSON.stringify(cars.map((c) => ({ name: c.name, kits: c.kits }))), 'car list');
+    fs.writeFileSync(hf, home);
     const g = path.join(dist, 'damper-adjustment-explained/index.html'); let s = fs.readFileSync(g, 'utf8');
     if (!s.includes('assets/guide.js')) {
       s = s.replace('</head>', '<script>document.documentElement.classList.add("g-on")</script><link rel="stylesheet" href="/assets/guide.css"></head>').replace('</body>', '<script src="/assets/guide.js"></script></body>');

@@ -223,7 +223,7 @@ blockquote footer{margin-top:3px;font-size:.86rem;color:var(--ink-soft)}
 .empty{padding:16px 0;color:var(--ink-soft)}
 .empty[hidden]{display:none}
 .price{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:10px 0;border-top:3px solid var(--ink)}
-.price[hidden]{display:none}
+.price[hidden],#r-img[hidden]{display:none}
 .price .amt{font:400 2.5rem/.9 var(--display);font-variant-numeric:tabular-nums}
 .price small{display:block;font-size:.86rem;line-height:1.25;color:var(--ink-soft);text-align:right;max-width:21ch}
 .breakdown{font-size:.88rem;color:var(--ink-soft);padding-bottom:10px}
@@ -399,7 +399,8 @@ blockquote footer{margin-top:3px;font-size:.86rem;color:var(--ink-soft)}
     </script>
 </head>
 <body>
-<header class="site-header"> <nav class="nav-container"> <a href="/" class="logo"> <img src="/images/TFTR_Icon.png" alt="Too Fast To Race" class="logo-img" width="90" height="90" onerror="this.src='images/TFTR.png'"> </a> <button class="mobile-menu-btn" aria-label="Toggle menu"> <span></span> <span></span> <span></span> </button> <ul class="nav-links"> <li class="dropdown"> <a href="/suspension/">Suspension <span class="dropdown-arrow">▼</span></a> <ul class="dropdown-menu"> <li><a href="/nitron-suspension/">Nitron Systems</a></li> <li><a href="/penske-racing-shocks/">Penske Racing Shocks</a></li> <li><a href="/nitron-electron/">Nitron elec-TRON</a></li> <li><a href="/nitron-r1-vs-r3/">R1 vs R3 Explained</a></li> <li><a href="/damper-adjustment-explained/">Damper Adjustment Explained</a></li> </ul> </li> <li class="dropdown"> <a href="/services/">Applications <span class="dropdown-arrow">▼</span></a> <ul class="dropdown-menu"> <li><a href="/fast-road-suspension/">Fast Road</a></li> <li><a href="/track-day-suspension/">Track Day</a></li> <li><a href="/nurburgring-suspension/">Nürburgring</a></li> <li><a href="/hillclimb-suspension/">Hillclimb</a></li> </ul> </li> <li class="dropdown"> <a href="/caterham/">Caterham <span class="dropdown-arrow">▼</span></a> <ul class="dropdown-menu"> <li><a href="/caterham/">Caterham Overview</a></li> <li><a href="/caterham/suspension/">Suspension Kits</a></li> <li><a href="/caterham/nitron-ntr-r1/">Nitron NTR R1 Kit</a></li> <li><a href="/caterham/nitron-ntr-r3/">Nitron NTR R3 Kit</a></li> <li><a href="/caterham/penske-7500-cosa/">Penske 7500 COSA Kit</a></li> <li><a href="/caterham/penske-7500-coda/">Penske 7500 CODA Kit</a></li> <li><a href="/caterham/penske-8700-3-way/">Penske 8700 3-Way Kit</a></li> <li><a href="/caterham/suspension-buyers-guide/">Suspension Buyer's Guide</a></li> <li><a href="/caterham/setup-guide/">Setup Guide</a></li> <li><a href="/caterham/os-giken-lsd/">OS Giken LSD</a></li> <li><a href="/caterham/os-giken-dual-core-lsd/">OS Giken Dual Core LSD</a></li> </ul> </li> <li class="dropdown"> <a href="/kawasaki-h2/">Kawasaki H2 <span class="dropdown-arrow">▼</span></a> <ul class="dropdown-menu"> <li><a href="/kawasaki-h2/">H2 Overview &amp; Engine Guide</a></li> <li><a href="/kawasaki-h2/dry-sump-kit/">Dry Sump System</a></li> <li><a href="/kawasaki-h2/oil-cooler-blanking-plate/">Oil Cooler Blanking Plate</a></li> <li><a href="/kawasaki-h2/high-volume-oil-pump/">High Volume Oil Pump</a></li> <li><a href="/kawasaki-h2/pair-block-off-plates/">PAIR Block Off Plates</a></li> <li><a href="/kawasaki-h2/wiring-loom/">Motorsport Wiring Loom</a></li> <li><a href="/kawasaki-h2/ecu-options/">ECU Options</a></li> <li><a href="/kawasaki-h2/mbe-9a9-ecu/">MBE 9A9 ECU &amp; Map</a></li> <li><a href="/kawasaki-h2/clutch-conversion-kit/">Clutch Conversion Kit</a></li> </ul> </li> <li class="dropdown"> <a href="#">Vehicles <span class="dropdown-arrow">▼</span></a> <ul class="dropdown-menu"> <li><a href="/porsche-suspension/">Porsche</a></li> <li><a href="/lotus-suspension/">Lotus</a></li> <li><a href="/bmw-suspension/">BMW</a></li> <li><a href="/mazda-mx5-suspension/">Mazda MX-5</a></li> <li><a href="/alpine-suspension/">Alpine A110</a></li> <li><a href="/toyota-gr-yaris-suspension/">Toyota GR Yaris</a></li> <li><a href="/tvr-suspension/">TVR</a></li> </ul> </li> <li><a href="/about/">About</a></li> <li><a href="/partners/">Partners</a></li> <li><a href="/contact/">Contact</a></li> <li><a href="/#step-3" class="nav-cta" data-go="3">Start your specification</a></li> </ul> </nav> </header>
+<!-- The menu and footer below are copied in by tools/finish.mjs when the site is built. Edit src/data/menu.mjs and src/layouts/Layout.astro. -->
+<header class="site-header"></header>
 
 <main>
 <section class="hero" id="hero" data-step="1" aria-labelledby="h1">
@@ -461,8 +462,8 @@ blockquote footer{margin-top:3px;font-size:.86rem;color:var(--ink-soft)}
       <p class="step-lede" id="qLede">Five quick questions, using the same advice Simon gives on the phone. If something simpler suits your car, this will say so.</p>
       <div class="q-top"><span class="q-count" id="qCount"></span><span class="so-far" id="soFar"></span></div>
       <form id="specForm" onsubmit="return false">
+        <fieldset class="qp"><legend>Which car?</legend><div class="radios row" id="f-chassis"></div></fieldset>
         <fieldset class="qp"><legend>How do you use the car?</legend><div class="radios row" id="f-use"></div></fieldset>
-        <fieldset class="qp"><legend>Which chassis?</legend><div class="radios row" id="f-chassis"></div></fieldset>
         <fieldset class="qp"><legend>What tyres?</legend><div class="radios row" id="f-tyres"></div></fieldset>
         <fieldset class="qp"><legend>How do you work with the car?</legend><div class="radios" id="f-style"></div></fieldset>
         <fieldset class="qp"><legend>What matters most long term?</legend><div class="radios" id="f-value"></div></fieldset>
@@ -493,7 +494,7 @@ blockquote footer{margin-top:3px;font-size:.86rem;color:var(--ink-soft)}
     </div>
 
     <div class="session-foot">
-      <span class="other">Not a Caterham? <a href="#elsewhere">Lotus, Porsche, BMW and more</a></span>
+      <span class="other"><a href="/suspension-by-car/">Kits and prices by car</a></span>
       <button class="linkbtn" id="pause">Pause</button>
       <button class="linkbtn" id="modelBtn" aria-expanded="false" aria-controls="model">About this animation</button>
       <div class="model" id="model" hidden>
@@ -504,12 +505,12 @@ blockquote footer{margin-top:3px;font-size:.86rem;color:var(--ink-soft)}
 
   <aside class="paper" id="spec" aria-label="Your draft specification" hidden>
     <div class="sheet-top">
-      <div><h3>Draft specification</h3><small>Caterham Seven. Simon reviews every one.</small></div>
+      <div><h3>Draft specification</h3><small>Simon reviews every one.</small></div>
       <img src="/assets/logo.png" width="44" height="44" alt="">
     </div>
     <dl class="lines">
       <div><dt>Use</dt><dd id="l-use" class="unset">Not set</dd></div>
-      <div><dt>Chassis</dt><dd id="l-chassis" class="unset">Not set</dd></div>
+      <div><dt>Car</dt><dd id="l-chassis" class="unset">Not set</dd></div>
       <div><dt>Tyres</dt><dd id="l-tyres" class="unset">Not set</dd></div>
       <div id="l-sym-row" hidden><dt>Symptom</dt><dd id="l-sym"></dd></div>
     </dl>
@@ -587,7 +588,7 @@ blockquote footer{margin-top:3px;font-size:.86rem;color:var(--ink-soft)}
   <div class="why-copy">
     <h2 class="vh" id="whyH">Why specification matters</h2>
     <q>The hardware sets the ceiling; the specification decides whether you ever reach it.</q>
-    <p class="who">Simon Rogers, founder of Raceshocks UK and Meteor Motorsport. Championship-winning driver and record holder, with over 30 years owning, racing and developing Caterhams.</p>
+    <p class="who">Simon Rogers, founder of Raceshocks UK and Meteor Motorsport. Championship-winning driver and record holder, a Caterham owner since 1993, building and developing them since 2002.</p>
     <ul class="facts">
       <li><b>Your car doesn't need to come to us</b><span>Your local workshop can fit the system, and we'll work with them through the install. Full build and set-up is available here too.</span></li>
       <li><b>It won't be harsh</b><span>Not if the spring rates are right. A digressive piston takes the sting out of sharp bumps and keeps strong control.</span></li>
@@ -605,31 +606,16 @@ blockquote footer{margin-top:3px;font-size:.86rem;color:var(--ink-soft)}
     </table>
     <p class="note">All prices exclude VAT and shipping. Every kit fits S3, SV and CSR and comes with mounting spacers. <a href="/caterham/suspension-buyers-guide/">Read the full buyer's guide</a>.</p>
     <div class="elsewhere" id="elsewhere">
-      <b>Not a Caterham?</b>
-      <a href="/lotus-suspension/">Lotus</a>
-      <a href="/porsche-suspension/">Porsche</a>
-      <a href="/bmw-suspension/">BMW</a>
-      <a href="/mazda-mx5-suspension/">Mazda MX-5</a>
-      <a href="/toyota-gr-yaris-suspension/">Toyota GR Yaris</a>
-      <a href="/alpine-suspension/">Alpine A110</a>
-      <a href="/tvr-suspension/">TVR</a>
+      <b>Not a Caterham? <a href="/suspension-by-car/">See kits and prices by car</a></b>
+      <!--KITS--><!--/KITS-->
     </div>
   </div>
 </section>
 </main>
 
-<footer class="site-footer"> <div class="footer-content"> <div class="footer-brand"> <img src="/images/TFTR_Icon.png" alt="TFTR" class="footer-logo" width="60" height="60"> <p class="footer-tagline">Too Fast To Race</p> <p class="footer-company">S Rogers Engineering Ltd</p> <address class="footer-address">
-Y Gwernen<br>
-Dryslwyn<br>
-Carmarthen<br>
-SA32 8SA
-</address> </div> <div class="footer-links"> <h2>Suspension</h2> <ul> <li><a href="/suspension/">Suspension Overview</a></li> <li><a href="/nitron-suspension/">Nitron Systems</a></li> <li><a href="/penske-racing-shocks/">Penske Racing Shocks</a></li> <li><a href="/nitron-electron/">Nitron elec-TRON</a></li> <li><a href="/track-day-suspension/">Track Day</a></li> <li><a href="/fast-road-suspension/">Fast Road</a></li> <li><a href="/nurburgring-suspension/">Nürburgring</a></li> <li><a href="/hillclimb-suspension/">Hillclimb</a></li> <li><a href="/damper-adjustment-explained/">Damper Adjustment Explained</a></li> </ul> </div> <div class="footer-links"> <h2>Caterham</h2> <ul> <li><a href="/caterham/">Caterham Overview</a></li> <li><a href="/caterham/suspension/">Suspension Kits</a></li> <li><a href="/caterham/nitron-ntr-r1/">Nitron NTR R1 Kit</a></li> <li><a href="/caterham/nitron-ntr-r3/">Nitron NTR R3 Kit</a></li> <li><a href="/caterham/penske-7500-cosa/">Penske 7500 COSA Kit</a></li> <li><a href="/caterham/penske-7500-coda/">Penske 7500 CODA Kit</a></li> <li><a href="/caterham/penske-8700-3-way/">Penske 8700 3-Way Kit</a></li> <li><a href="/caterham/suspension-buyers-guide/">Suspension Buyer's Guide</a></li> <li><a href="/caterham/setup-guide/">Setup Guide</a></li> <li><a href="/caterham/os-giken-lsd/">OS Giken LSD</a></li> <li><a href="/caterham/os-giken-dual-core-lsd/">OS Giken Dual Core LSD</a></li> </ul> </div> <div class="footer-links"> <h2>Kawasaki H2</h2> <ul> <li><a href="/kawasaki-h2/">H2 Overview</a></li> <li><a href="/kawasaki-h2/dry-sump-kit/">Dry Sump System</a></li> <li><a href="/kawasaki-h2/oil-cooler-blanking-plate/">Oil Cooler Blanking Plate</a></li> <li><a href="/kawasaki-h2/high-volume-oil-pump/">High Volume Oil Pump</a></li> <li><a href="/kawasaki-h2/wiring-loom/">Motorsport Wiring Loom</a></li> <li><a href="/kawasaki-h2/mbe-9a9-ecu/">MBE 9A9 ECU &amp; Map</a></li> <li><a href="/kawasaki-h2/clutch-conversion-kit/">Clutch Conversion Kit</a></li> </ul> </div> <div class="footer-links"> <h2>Vehicles</h2> <ul> <li><a href="/lotus-suspension/">Lotus</a></li> <li><a href="/porsche-suspension/">Porsche</a></li> <li><a href="/bmw-suspension/">BMW</a></li> <li><a href="/mazda-mx5-suspension/">Mazda MX-5</a></li> <li><a href="/toyota-gr-yaris-suspension/">Toyota GR Yaris</a></li> <li><a href="/alpine-suspension/">Alpine A110</a></li> <li><a href="/tvr-suspension/">TVR</a></li> </ul> </div> <div class="footer-links"> <h2>Partners</h2> <ul> <li>Penske Racing Shocks</li> <li>Nitron Racing Systems</li> <li>Hyperco Springs</li> <li>Eibach</li> </ul> </div> <div class="footer-links"> <h2>Tools &amp; Apps</h2> <ul> <li><a href="https://www.racetracs.com" target="_blank" rel="noopener">RaceTracs — Motorsport Logbook &amp; Lap Timing</a></li> <li><a href="https://springspec.com" target="_blank" rel="noopener">SpringSpec — Spring Rate &amp; Wheel Frequency Calculator</a></li> <li><a href="https://stringalignpro.racetracs.com" target="_blank" rel="noopener">StringAlign Pro — Wheel Alignment Calculator</a></li> <li><a href="https://sevensense.racetracs.com" target="_blank" rel="noopener">SevenSense — Caterham Torque &amp; Fastener Reference</a></li> </ul> </div> </div> <div class="footer-bottom"> <p>&copy; 2026 S Rogers Engineering Ltd. All rights reserved.</p> <p><a href="/privacy/">Privacy &amp; cookies</a> &middot; <a href="/privacy/#cookie-choice" data-cookie-settings>Cookie settings</a></p> </div> </footer>
+<footer class="site-footer"></footer>
 
-<script>
-(function(){var b=document.querySelector('.mobile-menu-btn'),n=document.querySelector('.nav-links');
-if(b)b.addEventListener('click',function(){n.classList.toggle('active')});
-document.querySelectorAll('.dropdown>a').forEach(function(a){a.addEventListener('click',function(e){if(innerWidth<=1240){e.preventDefault();a.parentNode.classList.toggle('dropdown-open')}})});})();
-</script>
+<script defer src="/assets/nav.js"></script>
 <noscript><p class="wrap" style="padding:20px 16px">This tool needs JavaScript. You can still <a href="/contact/">contact us directly</a>.</p></noscript>
 
 <script src="/assets/three.min.js"></script>
@@ -660,9 +646,9 @@ const KITS = {
          quote:"For most Caterhams it is more damper than the application justifies, and I will tell you that plainly."}
 };
 const OPTIONS = {
-  springs:{nitron:[["std","Nitron, standard",0],["eibach","Eibach",200],["hyperco","Hyperco",280]],
-           penske:[["std","Eibach, standard",0],["hyperco","Hyperco",120]]},
-  ride:[["none","Standard",0],["torrington","Torrington bearings, set of 4",156],["hydraulic","Hyperco hydraulic platforms, 4 at £175",700]]
+  springs:{nitron:[["std","Nitron, standard",0],["eibach","Eibach",200]],
+           penske:[["std","Eibach, standard",0]]},
+  ride:[["none","Standard",0],["torrington","Torrington bearings, set of 4",156]]
 };
 const USES = {road:{label:"Fast road"},track:{label:"Track days"},ring:{label:"Nürburgring"},hill:{label:"Sprint & hillclimb"},race:{label:"Circuit racing"}};
 /* Springs and damper positions. */
@@ -683,7 +669,13 @@ const SYMPTOMS = {
           text:"The damper barely moves. The wheel skips and stays off the road longer. The right click lets it work.",
           cta:["Next: find the right click",2]}
 };
-const CHASSIS = [["S3","S3"],["SV","SV"],["CSR","CSR"],["Not sure","Not sure"]];
+/* The other cars are filled in from src/data/cars.mjs when the site is built. */
+const OTHER_CARS = /*CARS*/[]/*END*/;
+const CHASSIS = [["S3","Caterham S3"],["SV","Caterham SV"],["CSR","Caterham CSR"],["Not sure","Caterham, not sure"],...OTHER_CARS.map(c=>[c.name,c.name]),["Another car","Another car"]];
+/* The kits and prices above are for the Caterham. Other cars get the type of damper, and Simon confirms the kit and price. */
+const TYPES = {r1:["Nitron R1","Single-adjustable"],r3:["Nitron R3","Three-way adjustable"],cosa:["Penske, single-adjustable","Single-adjustable"],coda:["Penske, double-adjustable","Independent compression and rebound"],p8700:["Penske, three-way","High-speed compression, low-speed compression and rebound"]};
+const isSeven = () => !S.chassis || ["S3","SV","CSR","Not sure"].includes(S.chassis);
+const kitName = id => isSeven() ? KITS[id].name : TYPES[id][0];
 const TYRES = [["road","Road tyre"],["trackroad","Track-biased road tyre"],["slick","Full slick"],["unsure","Not sure"]];
 const STYLES = [["set","Set it once and drive","Correct from the start, then enjoy it."],
                 ["adjust","Adjust between events with intent","You change settings for a reason."],
@@ -968,7 +960,7 @@ function syncKit(){
     if(t>=.5&&scanNext!=="done"&&scanNext!=="half"){ gl.setKit(kitLook(scanNext)); scanNext="half"; }
     if(t>=1){ gl.scan(null); scanNext=null; } else gl.scan(t); }
 }
-function refreshFit(){ const id=wantKit(); $("fitTag").hidden=!(id&&step===3); if(id) $("fitName").textContent=KITS[id].name; }
+function refreshFit(){ const id=wantKit(); $("fitTag").hidden=!(id&&step===3); if(id) $("fitName").textContent=kitName(id); }
 const dropPx=()=>wideNow()?Math.max(52,Math.min(120,innerHeight*.115)):0;
 function placeWipe(x0,x1,w,h){
   const wipe=$("wipe"), x=x0+(x1-x0)*wipeAt;
@@ -1095,7 +1087,7 @@ function go(n,push=true){
 addEventListener("popstate",e=>{ if(e.state&&e.state.step) go(e.state.step,false); else if(!location.hash) go(1,false); });
 document.addEventListener("click",e=>{ const a=e.target.closest("[data-go]"); if(!a) return; e.preventDefault(); go(+a.dataset.go); });
 
-const QS=["f-use","f-chassis","f-tyres","f-style","f-value"];
+const QS=["f-chassis","f-use","f-tyres","f-style","f-value"];
 let qi=0;
 function showQ(i){
   qi=Math.max(0,Math.min(5,i));
@@ -1108,7 +1100,7 @@ function showQ(i){
 function renderQ(){
   const done=qi===5||!!document.querySelector(`#${QS[qi]} input:checked`);
   $("qNext").disabled=!done; $("qNext").textContent=qi===5?"Next: send this to Simon":done?"Next question":"Pick an answer above";
-  $("soFar").textContent=[S.use&&USES[S.use].label,labelOf(CHASSIS,S.chassis),labelOf(TYRES,S.tyres)].filter(Boolean).join(", ");
+  $("soFar").textContent=[labelOf(CHASSIS,S.chassis),S.use&&USES[S.use].label,labelOf(TYRES,S.tyres)].filter(Boolean).join(", ");
 }
 {
   const o=$("orbit"); let px=0, py=0, on=false;
@@ -1139,6 +1131,11 @@ $("specForm").addEventListener("change",e=>{
 
 function renderOptions(id){
   const k=KITS[id], host=$("optionGroups"); if(!k){host.innerHTML="";return}
+  if(!isSeven()){
+    const car=OTHER_CARS.find(c=>c.name===S.chassis);
+    host.innerHTML=`<p>Simon will confirm the right kit and its price for your car.</p>`+(car&&k.maker==="nitron"?`<p>Nitron prices: ${car.kits.map(x=>`<a href="${x.page}">${x.name.replace("&","&amp;")}</a>`).join(", ")}</p>`:"");
+    return;
+  }
   const springs=OPTIONS.springs[k.maker];
   if(!springs.some(o=>o[0]===S.springs)) S.springs="std";
   if(!k.clicker) S.adjuster="sweep";
@@ -1147,7 +1144,7 @@ function renderOptions(id){
   let html="";
   if(k.clicker) html+=grp("Adjuster","adjuster",[["sweep","Sweep, set with a pin tool",0],["clicker","Clicker eyelet, by hand",k.clicker-k.price]],S.adjuster);
   if(k.valving){ if(!S.valving) S.valving="std"; html+=grp("Front valving","valving",[["std","Standard",0],["option","Digressive or linear, front pair",k.valving]],S.valving); } else S.valving="std";
-  html+=grp("Springs","springs",springs,S.springs)+grp("Ride height adjustment","ride",OPTIONS.ride,S.ride);
+  html+=(springs.length>1?grp("Springs","springs",springs,S.springs):"")+grp("Ride height adjustment","ride",OPTIONS.ride,S.ride);
   host.innerHTML=html;
 }
 let lastKit=null;
@@ -1156,7 +1153,7 @@ function total(id){
   if(k.clicker&&S.adjuster==="clicker") extras.push("clicker adjuster");
   if(k.valving&&S.valving==="option"){n+=k.valving;extras.push("digressive or linear front valving")}
   const sp=OPTIONS.springs[k.maker].find(o=>o[0]===S.springs); if(sp&&sp[2]){n+=sp[2];extras.push(sp[1]+" springs")}
-  const r=OPTIONS.ride.find(o=>o[0]===S.ride); if(r&&r[2]){n+=r[2];extras.push(r[0]==="torrington"?"Torrington bearings":"hydraulic platforms")}
+  const r=OPTIONS.ride.find(o=>o[0]===S.ride); if(r&&r[2]){n+=r[2];extras.push("Torrington bearings")}
   return {n,extras};
 }
 function line(id,val){ const d=$(id); d.textContent=val||"Not set"; d.classList.toggle("unset",!val); }
@@ -1166,21 +1163,23 @@ function renderSpec(){
   $("l-sym-row").hidden=!S.symptom;
   if(S.symptom){ const p=SYMPTOMS[S.symptom]; $("l-sym").textContent=p.chip+". Usual cause: "+p.name.toLowerCase()+"."; }
   const id=recommend(S), k=KITS[id], has=!!k;
-  if(id!==lastKit){ renderOptions(id); lastKit=id; }
-  ["result","r-quote","price","r-break"].forEach(x=>$(x).hidden=!has);
+  const seven=isSeven(), key=id+"/"+(seven||S.chassis);
+  if(key!==lastKit){ renderOptions(id); lastKit=key; }
+  $("result").hidden=!has; ["r-quote","price","r-break","r-img"].forEach(x=>$(x).hidden=!has||!seven);
+  document.querySelector("#options legend").hidden=!seven;
   $("reassure").hidden=!has;
   const left=["use","style","value"].filter(x=>!S[x]).length;
   $("empty").hidden=has;
   $("empty").textContent=left===3?"Answer the questions and your starting point appears here.":`${left} more ${left===1?"answer":"answers"} and your starting point appears here.`;
   if(has){
     const t=total(id), price="£"+t.n.toLocaleString("en-GB");
-    $("r-name").textContent=k.name; $("r-adj").textContent=k.adj;
+    $("r-name").textContent=kitName(id); $("r-adj").textContent=seven?k.adj:TYPES[id][1];
     $("r-img").src="/assets/"+k.img; $("r-img").alt=k.name;
     $("r-quoteText").textContent=(k.quoteRoad&&(S.use==="road"||S.use==="track"))?k.quoteRoad:k.quote;
     $("r-price").textContent=price;
-    $("r-break").hidden=!t.extras.length;
+    $("r-break").hidden=!seven||!t.extras.length;
     $("r-break").textContent=t.extras.length?"Includes "+t.extras.join(", ")+".":"";
-    $("optName").textContent=k.name; $("optPrice").textContent="From "+price+" + VAT & shipping";
+    $("optName").textContent=kitName(id); $("optPrice").textContent=!seven?TYPES[id][1]:"From "+price+" + VAT & shipping";
   }
   renderQ(); renderRail(); refreshFit();
 }
@@ -1189,26 +1188,26 @@ $("options").addEventListener("change",e=>{ if(e.target.type==="radio"){ S[e.tar
 /* Enquiry: sent to the same Formspree form as the contact page */
 $("sendForm").addEventListener("submit",e=>{
   e.preventDefault();
-  const f=e.target, id=recommend(S), k=KITS[id], t=k?total(id):null;
+  const f=e.target, id=recommend(S), k=KITS[id], t=k&&isSeven()?total(id):null;
   const lines=[
     "Enquiry type: Suspension Setup",
     "Name: "+f.name.value, "Email: "+f.email.value, "Phone: "+(f.phone.value||"Not given"), "",
     "Reported symptom: "+(S.symptom?SYMPTOMS[S.symptom].chip+" (usual cause: "+SYMPTOMS[S.symptom].name.toLowerCase()+")":"Not given"),
     "Use: "+(S.use?USES[S.use].label:"Not given"),
-    "Chassis: "+(labelOf(CHASSIS,S.chassis)||"Not given"),
+    "Car: "+(labelOf(CHASSIS,S.chassis)||"Not given"),
     "Tyres: "+(labelOf(TYRES,S.tyres)||"Not given"),
     "Works with the car: "+(labelOf(STYLES,S.style)||"Not given"),
     "Priority: "+(labelOf(VALUES,S.value)||"Not given"),
-    "Starting point: "+(k?k.name:"Not reached"),
+    "Starting point: "+(k?kitName(id):"Not reached"),
     "Options: "+(t&&t.extras.length?t.extras.join(", "):"None"),
-    "Guide price: "+(t?"From £"+t.n.toLocaleString("en-GB")+" + VAT & shipping":"Not reached"),
+    "Guide price: "+(t?"From £"+t.n.toLocaleString("en-GB")+" + VAT & shipping":k?"Simon to confirm":"Not reached"),
     "Damper test: "+(labSummary||"Not played"), "",
     "Message: "+(f.message.value||"None")
   ];
   const btn=f.querySelector("button[type=submit]"), err=$("sendError"), label=btn.textContent;
   btn.disabled=true; btn.textContent="Sending"; err.hidden=true;
   fetch("https://formspree.io/f/mjknoakd",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
-    body:JSON.stringify({name:f.name.value,email:f.email.value,phone:f.phone.value,subject:"Suspension Setup",_subject:"Specification from the website: "+(k?k.name:"no kit reached"),message:lines.join("\n")})})
+    body:JSON.stringify({name:f.name.value,email:f.email.value,phone:f.phone.value,subject:"Suspension Setup",_subject:"Specification from the website: "+(k?(isSeven()?"":S.chassis+", ")+kitName(id):"no kit reached"),message:lines.join("\n")})})
   .then(r=>{ if(!r.ok) throw 0;
     $("previewText").textContent=lines.join("\n"); $("preview").hidden=false; f.hidden=true; $("preview").scrollIntoView({block:"nearest"}); })
   .catch(()=>{ err.hidden=false; btn.disabled=false; btn.textContent=label; });
@@ -1218,7 +1217,7 @@ $("sendForm").addEventListener("submit",e=>{
 $("ledger").innerHTML=Object.values(KITS).map(k=>`<tr><td><a href="${k.url}">${k.name}</a>${k.note?`<small class="ledger-note">${k.note}</small>`:""}</td><td class="hide-sm">${k.adj}</td><td class="num">£${k.price.toLocaleString("en-GB")}</td></tr>`).join("");
 
 /* Start */
-function boot(){ try{ gl=window.Axle3D?Axle3D.init($("cvGL")):null; }catch(e){ gl=null; } if(!gl){ $("cvGL").style.display="none"; document.documentElement.classList.add("no3d"); } renderSymptom(); renderSpec(); labReset(); showQ(0); const m=/^#step-([1-4])$/.exec(location.hash); if(m) go(+m[1],false); else go(1,false); if(reduce){ playing=false; $("pause").textContent="Play"; pos=worstMoment(synth(SYMPTOMS.skip.lb,SYMPTOMS.skip.click),runFor().road); paint(); } else { startSweep(); paint(); start(); } }
+function boot(){ try{ gl=window.Axle3D?Axle3D.init($("cvGL")):null; }catch(e){ gl=null; } if(!gl){ $("cvGL").style.display="none"; document.documentElement.classList.add("no3d"); } renderSymptom(); renderSpec(); labReset(); showQ(0); const m=/^#step-([1-4])(?:&car=(.+))?$/.exec(location.hash); if(m&&m[2]){ const i=[...document.querySelectorAll("#f-chassis input")].find(x=>x.value===decodeURIComponent(m[2])); if(i){ i.checked=true; S.chassis=i.value; renderSpec(); } } if(m) go(+m[1],false); else go(1,false); if(reduce){ playing=false; $("pause").textContent="Play"; pos=worstMoment(synth(SYMPTOMS.skip.lb,SYMPTOMS.skip.click),runFor().road); paint(); } else { startSweep(); paint(); start(); } }
 window.__t={synth,stateOf,ratingFor,BALANCED,seek:v=>{pos=v;paint()},pause:()=>{playing=false},wipe:v=>{sweep=null;setWipe(v);paint()},go,has3D:()=>!!gl,orbit,settle:()=>{for(let i=0;i<300;i++)stepCam(50);paint()},worst:()=>worstMoment(synth(SYMPTOMS[symptom].lb,SYMPTOMS[symptom].click),runFor().road)};
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(boot);
 

@@ -1,0 +1,30 @@
+---
+import { menu } from '../data/menu.mjs';
+const { cta } = Astro.props;
+---
+<header class="site-header">
+  <nav class="nav-container" aria-label="Main">
+    <a href="/" class="logo">
+      <img src="/images/TFTR_Icon.png" alt="Too Fast To Race" class="logo-img" width="90" height="90" />
+    </a>
+    <button type="button" class="mobile-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-links" id="site-menu">
+      {menu.map((m, i) => m.links ? (
+        <li class="dropdown">
+          {m.page && <a href={m.page}>{m.name}</a>}
+          <button type="button" class={m.page ? 'dropdown-toggle' : 'dropdown-toggle dropdown-name'} aria-expanded="false" aria-controls={`menu-${i}`} aria-label={m.page ? `${m.name} menu` : undefined}>{!m.page && m.name}<span class="dropdown-arrow" aria-hidden="true"></span></button>
+          <ul class="dropdown-menu" id={`menu-${i}`}>
+            {m.links.map((l) => typeof l === 'string'
+              ? <li class="dropdown-label">{l}</li>
+              : <li><a href={l[1]}>{l[0]}</a></li>)}
+          </ul>
+        </li>
+      ) : <li><a href={m.page}>{m.name}</a></li>)}
+      <li><a href={cta.href} class="nav-cta" data-go={cta.go}>{cta.label}</a></li>
+    </ul>
+  </nav>
+</header>
