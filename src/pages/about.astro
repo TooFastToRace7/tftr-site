@@ -55,9 +55,9 @@ import Layout from '../layouts/Layout.astro';
         <div class="timeline-item">
           <div class="timeline-marker"></div>
           <div class="timeline-content">
-            <span class="timeline-date">Partnership</span>
+            <span class="timeline-date">Own Brand</span>
             <h3>CORE Suspension</h3>
-            <p>Partnered with TracTive Suspension BV (Netherlands) to create CORE Suspension – the first brand focused entirely on lightweight sports cars. TracTive supplies BMW, Dallara, Pagani, and RUF.</p>
+            <p>Created CORE Suspension – the first brand focused entirely on lightweight sports cars.</p>
           </div>
         </div>
         
@@ -95,7 +95,7 @@ import Layout from '../layouts/Layout.astro';
         <div class="expertise-list">
           <div class="expertise-item">
             <h4>Damper Technology</h4>
-            <p>Expert knowledge of Penske, Nitron, Ohlins, Quantum, and TracTive damper systems. Custom valving for any application.</p>
+            <p>Expert knowledge of Penske, Nitron, Ohlins and Quantum damper systems. Custom valving for any application.</p>
           </div>
           
           <div class="expertise-item">
@@ -120,10 +120,16 @@ import Layout from '../layouts/Layout.astro';
   <!-- Quote -->
   <section class="quote-section">
     <div class="container">
-      <blockquote>
-        <p>"I have made changes via the remote control nearly every time I have used the dampers and on each occasion, I have felt the change but can 100% say that the suspension has then adapted itself and I have not once felt under or oversteer."</p>
-        <cite>– Simon Rogers, on semi-active suspension development</cite>
-      </blockquote>
+      <div class="quote-grid">
+        <blockquote>
+          <p>"Having seen numerous brands of damper on my dyno over the years of testing, rebuilding and development, I can safely say that Nitron has one of, if not the most, linear adjustment steps on the market."</p>
+          <cite>– Simon Rogers, on Nitron</cite>
+        </blockquote>
+        <blockquote>
+          <p>"A Penske damper is absolutely second to none. The detail felt through the steering wheel and the seat of your pants is simply not matched elsewhere – I describe the difference as: others feel the little stones on the surface; using a Penske, you feel the grains of sand."</p>
+          <cite>– Simon Rogers, on Penske</cite>
+        </blockquote>
+      </div>
     </div>
   </section>
 
@@ -343,26 +349,35 @@ import Layout from '../layouts/Layout.astro';
   /* Quote Section */
   .quote-section {
     background: var(--tftr-darker);
-    text-align: center;
+  }
+
+  .quote-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
   }
 
   blockquote {
-    max-width: 800px;
-    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding-left: var(--space-md);
+    border-left: 3px solid var(--tftr-green);
   }
 
   blockquote p {
     font-family: var(--font-heading);
-    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
     font-style: italic;
-    line-height: 1.6;
+    line-height: 1.5;
     color: var(--tftr-white);
     max-width: none;
   }
 
   blockquote cite {
     display: block;
-    margin-top: var(--space-md);
+    margin-top: auto;
+    padding-top: var(--space-sm);
     font-size: 0.95rem;
     color: var(--tftr-green);
     font-style: normal;
@@ -454,6 +469,85 @@ import Layout from '../layouts/Layout.astro';
     background: var(--tftr-darker);
   }
 
+  /* Tighter spacing than the site default (shared.css) for this page */
+  :global(body.inner main) section:not(.page-hero) {
+    padding-top: clamp(32px, 3.2vw, 48px);
+    padding-bottom: clamp(32px, 3.2vw, 48px);
+  }
+
+  .section-header {
+    margin-bottom: var(--space-md);
+  }
+
+  .bio-grid {
+    gap: var(--space-lg);
+    align-items: center;
+  }
+
+  .bio-content p {
+    line-height: 1.65;
+  }
+
+  .bio-content p:last-child {
+    margin-bottom: 0;
+  }
+
+  .expertise-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .expertise-content p {
+    max-width: none;
+  }
+
+  .timeline {
+    margin-top: 0;
+  }
+
+  .timeline-item {
+    padding-bottom: var(--space-md);
+  }
+
+  /* Track record runs across the page instead of down it */
+  @media (min-width: 901px) {
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-md) 0 0;
+    }
+
+    .timeline::before {
+      top: 6px;
+      right: 0;
+      bottom: auto;
+      width: auto;
+      height: 2px;
+      background: linear-gradient(to right, var(--tftr-green), rgba(92, 184, 92, 0.2));
+    }
+
+    .timeline-item {
+      padding-bottom: 0;
+    }
+
+    .timeline-marker {
+      left: 0;
+      top: calc(-1 * var(--space-md));
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .expertise-list {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+
+    .expertise-item {
+      padding: 1.5rem;
+    }
+  }
+
   /* Responsive */
   @media (max-width: 900px) {
     .bio-grid {
@@ -462,6 +556,11 @@ import Layout from '../layouts/Layout.astro';
 
     .bio-image {
       max-width: 400px;
+    }
+
+    .quote-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
     }
 
     .expertise-grid {
