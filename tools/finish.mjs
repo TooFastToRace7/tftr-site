@@ -1,7 +1,7 @@
 // Runs at the end of every `astro build`, whichever build command is used.
 // Adds the header and strip photos to the inner pages and the trackside tool to Damper Adjustment Explained.
 import { allKits, cars } from '../src/data/cars.mjs';
-import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import crypto from 'node:crypto'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 export default function finish() {
   return { name: 'tftr-finish', hooks: { 'astro:build:done': ({ dir }) => {
@@ -37,6 +37,16 @@ export default function finish() {
     if (!s.includes('assets/guide.js')) {
       s = s.replace('</head>', '<script>document.documentElement.classList.add("g-on")</script><link rel="stylesheet" href="/assets/guide.css"></head>').replace('</body>', '<script src="/assets/guide.js"></script></body>');
       fs.writeFileSync(g, s);
+    }
+    // Browsers keep stylesheets and scripts for hours. Adding a code that changes with the file makes
+    // every visitor fetch the new one as soon as a page changes, so pages never load with old styling.
+    const codes = {};
+    const code = (file) => codes[file] ??= crypto.createHash('sha1').update(fs.readFileSync(path.join(dist, file))).digest('hex').slice(0, 8);
+    for (const f of fs.readdirSync(dist, { recursive: true })) {
+      if (!f.endsWith('.html')) continue;
+      const file = path.join(dist, f), html = fs.readFileSync(file, 'utf8');
+      const out = html.replace(/(href|src)="(\/(?:shared\.css|assets\/[\w.-]+\.(?:css|js)))"/g, (m, attr, url) => `${attr}="${url}?v=${code(url)}"`);
+      if (out !== html) fs.writeFileSync(file, out);
     }
   } } };
 }
