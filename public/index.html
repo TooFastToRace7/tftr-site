@@ -50,17 +50,38 @@ h1,h2,h3,p{margin:0}
 /* Hero: one axle, split by a line the visitor drags */
 .hero{--drop:clamp(52px,11.5vh,120px);position:relative;isolation:isolate;min-height:calc(100svh - 96px);overflow:clip;background:var(--black)}
 [data-step="4"].hero{min-height:max(calc(100svh - 96px),790px)}
-.photo{position:absolute;z-index:2;top:0;right:0;width:clamp(520px,50vw,960px);aspect-ratio:1.9/1;overflow:hidden;pointer-events:none;mix-blend-mode:lighten;transition:opacity .35s var(--ease);
-  -webkit-mask-image:linear-gradient(90deg,transparent 18%,#000 40%),linear-gradient(0deg,transparent 0,#000 6%);-webkit-mask-composite:source-in;
-  mask-image:linear-gradient(90deg,transparent 18%,#000 40%),linear-gradient(0deg,transparent 0,#000 6%);mask-composite:intersect}
-.photo img{position:absolute;left:0;bottom:0;width:100%;height:auto;max-width:none;filter:saturate(.92) brightness(.82)}
-.photo small{position:absolute;right:10px;top:8px;font-size:.72rem;color:#d6d9d3}
-.hero:not([data-step="1"]) .photo{opacity:0}
+.hero{--edge:calc(max(var(--gutter),(100vw - var(--max))/2 + var(--gutter)) + clamp(400px,37vw,560px))}
+.top{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:clamp(500px,calc(100svh - 130px),880px);background:var(--black)}
+.top-photo{position:absolute;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;clip-path:inset(0 0 0 2px);z-index:-1;top:0;right:0;width:73%;height:100%;object-fit:cover;object-position:50% 58%;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 22%,#000 42%),linear-gradient(0deg,transparent 0,#000 24%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 22%,#000 42%),linear-gradient(0deg,transparent 0,#000 24%);mask-composite:intersect}
+.top-copy{width:min(100%,var(--max));margin:0 auto;padding:40px var(--gutter) 56px}
+.top-copy>*{max-width:500px}
+.top h1{max-width:none;font-size:clamp(3.4rem,min(7.4vw,14vh),7.4rem);text-shadow:0 2px 24px rgba(0,0,0,.55)}
+.top-lede{margin-top:18px;font-size:1.25rem;line-height:1.45;color:#e4e6e1;text-shadow:0 1px 14px #000}
+.top-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:26px}
+.top-actions .btn{padding:20px 30px;font-size:1.25rem}
+.top-see{padding:10px 0;font:600 1.15rem/1.2 var(--head);letter-spacing:.05em;text-transform:uppercase;text-shadow:0 1px 10px #000}
+.top-makes{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:34px;font-size:.98rem;color:#d6d9d3;text-shadow:0 1px 10px #000}
+.top-makes a{padding:3px 0;text-decoration:none}
+.top-makes a:hover{color:var(--white);text-decoration:underline}
+@media (max-width:760px){
+  .top{display:block;min-height:0}
+  .top-photo{position:relative;display:block;width:100%;height:68vw;object-position:50% 60%;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 34%);mask-image:linear-gradient(0deg,transparent 0,#000 34%)}
+  .top-copy{margin-top:-44px;padding-top:0;padding-bottom:40px}
+  .top h1{font-size:3.5rem}
+  .top-lede{font-size:1.1rem;margin-top:12px}
+  .top-actions{margin-top:20px}
+  .top-actions .btn{width:100%}
+  .top-makes{margin-top:18px}
+}
+.hero{border-top:1px solid var(--line)}
 .hero-copy{position:relative;z-index:4;width:calc(max(var(--gutter),(100vw - var(--max))/2 + var(--gutter)) + clamp(400px,37vw,560px));padding:calc(clamp(16px,3vh,44px) + var(--drop)) 0 56px max(var(--gutter),calc((100vw - var(--max))/2 + var(--gutter)))}
 .kicker{font:600 .9rem/1.2 var(--head);letter-spacing:.17em;text-transform:uppercase;color:var(--green-light)}
 h1{font:400 clamp(3rem,min(5.5vw,9.6vh),5.5rem)/.94 var(--display);letter-spacing:.012em;margin-top:10px}
 h1 span{display:block}
 h1 .g{color:var(--green)}
+h1 .kicker{margin-bottom:12px}
 .q{margin-top:clamp(14px,2.6vh,28px)}
 .q-label{font:600 1.16rem/1.2 var(--head);letter-spacing:.05em;text-transform:uppercase;margin-bottom:9px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
@@ -68,10 +89,6 @@ h1 .g{color:var(--green)}
 .chip:hover{border-color:var(--green)}
 .chip:active{transform:translateY(1px)}
 .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--black);font-weight:600}
-.diag{margin-top:clamp(12px,2vh,20px);padding-left:14px;border-left:3px solid var(--alert);min-height:106px}
-.diag-tag{font:600 .86rem/1.2 var(--head);letter-spacing:.13em;text-transform:uppercase;color:var(--soft)}
-.diag-name{font:400 clamp(2rem,3vw,2.7rem)/1 var(--display);letter-spacing:.02em;margin-top:2px}
-.diag-text{margin-top:4px;line-height:1.38;color:#e4e6e1;max-width:44ch}
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:clamp(12px,2vh,20px)}
 .other{color:var(--soft);font-size:.95rem}
 .hero-foot{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px}
@@ -83,14 +100,7 @@ h1 .g{color:var(--green)}
 .model[hidden]{display:none}
 
 .stage{position:absolute;inset:0;z-index:1;pointer-events:none}
-#cvGL{background:#0a0a0a}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.wipe{position:absolute;top:0;bottom:0;pointer-events:auto;touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none}
-.wipe-line{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--green-light);box-shadow:0 0 18px rgba(125,204,125,.55)}
-.grip svg{width:32px;height:18px;display:block}
-.grip{position:absolute;left:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--green);color:var(--black);display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.6);transition:transform .14s var(--ease)}
-.wipe:hover .grip{transform:scale(1.07)}
-.stage:has(#wipeRange:focus-visible) .grip{outline:3px solid var(--white);outline-offset:3px}
 .orbit{display:none;position:absolute;inset:0 0 62px;pointer-events:auto;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
 .orbit.drag{cursor:grabbing}
 .hero:not([data-step="1"]) .orbit{display:block}
@@ -103,18 +113,9 @@ h1 .g{color:var(--green)}
 .fit-tag span{display:block;font:600 .92rem/1.2 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--green-light)}
 .fit-tag b{display:block;font:400 clamp(1.7rem,3vw,2.8rem)/1 var(--display);letter-spacing:.02em;font-weight:400}
 @keyframes fitIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.tag{position:absolute;display:grid;gap:2px;transition:opacity .16s var(--ease);max-width:46%}
-.tag{text-shadow:0 1px 8px #000,0 0 2px #000}
-.tag{z-index:3;background:rgba(10,10,10,.74);padding:7px 11px}
-.tag b{font:600 1.16rem/1.05 var(--head);letter-spacing:.06em;text-transform:uppercase}
-.tag span{font-size:.84rem;line-height:1.2;color:var(--soft);font-variant-numeric:tabular-nums}
-@media (min-width:1101px){.tag{display:flex;align-items:baseline;gap:10px;max-width:none;white-space:nowrap}.tag-good{flex-direction:row-reverse}}
-.tag-good{text-align:right}
-.tag-good b{color:var(--green-light)}
-
-@media (min-width:1101px){.stage{z-index:auto}.stage canvas{z-index:1}.tag,.wipe,.orbit,.fit-tag{z-index:3}}
+@media (min-width:1101px){.stage{z-index:auto}.stage canvas{z-index:1}.orbit,.fit-tag{z-index:3}}
 /* Session */
-.rail{list-style:none;margin:0 0 clamp(12px,2.2vh,20px);padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;position:relative;z-index:3}
+.rail{list-style:none;margin:0 0 clamp(12px,2.2vh,20px);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;position:relative;z-index:3}
 .rail button{width:100%;height:100%;display:block;background:#161816;border:1px solid #565b56;padding:9px 10px 8px;color:var(--white);text-align:left;cursor:pointer;transition:border-color .14s var(--ease),background .14s var(--ease)}
 .rail b{display:block;font:600 1.12rem/1.05 var(--head);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
 .rail small{display:block;margin-top:2px;font:500 .84rem/1.15 var(--body);color:var(--soft);white-space:nowrap}
@@ -130,36 +131,51 @@ h1 .g{color:var(--green)}
 .step h2{font:400 clamp(2.3rem,3.6vw,3.3rem)/.96 var(--display);letter-spacing:.015em;text-transform:none}
 .step-lede{margin-top:8px;color:#d6d9d3;line-height:1.42;max-width:46ch}
 .step:focus{outline:0}
-.scrim{position:absolute;z-index:1;left:0;top:0;bottom:62px;width:calc(max(var(--gutter),(100vw - var(--max))/2 + var(--gutter)) + clamp(400px,37vw,560px) + 70px);background:linear-gradient(90deg,var(--black) 86%,transparent);opacity:0;transition:opacity .3s var(--ease);pointer-events:none}
-.hero:not([data-step="1"]) .scrim{opacity:1}
-.hero:not([data-step="1"]) .wipe,.hero:not([data-step="1"]) .tag{display:none}
+.scrim{position:absolute;z-index:1;left:0;top:0;bottom:0;width:calc(max(var(--gutter),(100vw - var(--max))/2 + var(--gutter)) + clamp(400px,37vw,560px) + 70px);background:linear-gradient(90deg,var(--black) 86%,transparent);opacity:0;transition:opacity .3s var(--ease);pointer-events:none}
+.hero .scrim{opacity:1}
+.hero[data-step="1"]{--drop:clamp(0px,7vh,90px)}
+.hero[data-step="1"] .rail,.hero:not([data-step="1"]) .console{display:none}
 .session-foot{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:14px}
 .session-foot .other,.session-foot .linkbtn{font-size:.85rem}
 
-/* Damper step */
-.tune{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center;margin-top:12px}
-.read-num{font:400 clamp(2.2rem,3.2vw,3rem)/.95 var(--display)}
-.read-sub{margin-top:5px;font-size:.98rem;line-height:1.36;color:#d6d9d3}
-.gauge{position:relative;height:50px;margin-top:14px}
-.gauge .bar{position:absolute;left:0;right:0;top:9px;height:8px;background:linear-gradient(90deg,#FF5A45,#d5b13f 28%,#5CB85C 50%,#d5b13f 72%,#FF5A45)}
-.gauge b.end{color:var(--soft);transform:none}
-.gauge b.l{left:0}
-.gauge b.r{right:0}
-.gauge i{position:absolute;top:0;width:3px;height:26px;margin-left:-1px;background:var(--white)}
-.gauge i#gTarget{background:var(--black);outline:2px solid var(--green-light)}
-.gauge b{position:absolute;top:30px;font:600 .9rem/1.1 var(--head);letter-spacing:.03em;white-space:nowrap;transform:translateX(-50%)}
-.gauge b#gTargetL{color:var(--green-light);left:50%}
-.dials{display:flex;justify-content:center}
-.dial{width:150px;text-align:center}
-.dial-name{display:none}
-.dial svg{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
-.dial:has(input:focus-visible) svg{outline:2px solid var(--green-light);outline-offset:2px}
-.dial .knob{transform-origin:100px 100px;transform-box:view-box}
-.dial-ctrl{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:2px}
-.dial-ctrl button{width:44px;height:44px;flex:none;background:var(--dark);border:1px solid #4a4e49;color:var(--white);font:600 1.5rem/1 var(--head);cursor:pointer}
-.dial-ctrl button:hover{border-color:var(--green)}
-.dial-ctrl button:active{transform:translateY(1px)}
-.dial-ctrl output{flex:1;min-width:0;font:600 1rem/1 var(--head);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* Try it: a car set up wrong, and two sliders to put it right */
+.task{margin-top:14px;font-size:1.12rem;line-height:1.4;color:#d6d9d3;max-width:40ch}
+.hero-copy .btn.quiet{background:none;border:1px solid #6d726c;color:var(--white);padding:16px 22px;font-size:1.15rem}
+.hero-copy .btn.quiet:hover{border-color:var(--green-light);background:none}
+.console{--grip:#FF5A45;position:absolute;z-index:4;left:calc(max(var(--gutter),(100vw - var(--max))/2 + var(--gutter)) + clamp(400px,37vw,560px) + 36px);right:max(var(--gutter),calc((100vw - var(--max))/2 + var(--gutter)));bottom:40px;padding:18px 22px 16px;background:rgba(20,22,20,.94);border:1px solid #3d413c;border-top:4px solid var(--grip);transition:border-color .2s var(--ease)}
+.grip-row{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px 18px;align-items:end}
+.grip-num span{display:block;font:600 .95rem/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.grip-num b{display:block;min-width:2.2em;font:400 3.4rem/.95 var(--display);color:var(--grip);font-variant-numeric:tabular-nums}
+.patch span{display:block;margin-bottom:5px;font:600 .95rem/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+.patch canvas{display:block;width:104px;height:66px;background:#0c0d0c}
+.trace{display:block;width:100%;height:66px;background:#0c0d0c}
+.grip-say{grid-column:1/-1;padding-right:172px;min-height:2.7em;font-size:1rem;line-height:1.35;color:#d6d9d3}
+.grip-say b{color:var(--white)}
+.show-me{position:absolute;top:118px;right:22px;width:150px;white-space:nowrap;min-height:44px;padding:0 16px;background:none;border:1px solid #565b56;color:var(--white);font:600 1rem/1.1 var(--head);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.show-me:hover{border-color:var(--green-light)}
+.ctls{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,3vw,44px);margin-top:12px}
+.ctl-top{display:flex;justify-content:space-between;align-items:baseline}
+.ctl-top label{font:600 1.35rem/1 var(--head);letter-spacing:.06em;text-transform:uppercase}
+.ctl-top output{font:600 1.1rem/1 var(--head);color:var(--soft);font-variant-numeric:tabular-nums}
+.track{position:relative;margin-top:4px}
+.track input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:48px;margin:0;background:none;cursor:grab;touch-action:pan-y}
+.track input:active{cursor:grabbing}
+.track input::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:#50554f}
+.track input::-moz-range-track{height:10px;border-radius:5px;background:#50554f}
+.track input::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-14px;border:3px solid #fff;border-radius:50%;background:var(--green);box-shadow:0 3px 10px rgba(0,0,0,.6)}
+.track input::-moz-range-thumb{width:32px;height:32px;border:3px solid #fff;border-radius:50%;background:var(--green);box-shadow:0 3px 10px rgba(0,0,0,.6)}
+.track input:focus-visible{outline:2px solid var(--green-light);outline-offset:0}
+.ctl-ends{display:flex;justify-content:space-between;font-size:.9rem;line-height:1;color:var(--soft)}
+.nudge{display:none;position:absolute;z-index:2;top:calc(100% - 1px);left:var(--at,50%);padding:8px 12px;background:#fff;color:#0a0a0a;font:600 1.05rem/1 var(--head);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;pointer-events:none;transform:translateX(-50%)}
+.nudge::after{content:"";position:absolute;bottom:100%;left:50%;margin-left:-8px;border:8px solid transparent;border-bottom-color:#fff}
+.ctl.hint .nudge{display:block;animation:nudge 1.3s ease-in-out infinite}
+.ctl.hint input::-webkit-slider-thumb{animation:ring 1.3s ease-out infinite}
+.ctl.hint input::-moz-range-thumb{animation:ring 1.3s ease-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(calc(-50% - 7px))}50%{transform:translateX(calc(-50% + 7px))}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(125,204,125,.8)}100%{box-shadow:0 0 0 20px rgba(125,204,125,0)}}
+.console.won{animation:won .6s var(--ease)}
+@keyframes won{40%{background:#1c3a20}}
+@media (prefers-reduced-motion:reduce){.ctl.hint .nudge,.ctl.hint input::-webkit-slider-thumb,.ctl.hint input::-moz-range-thumb,.console.won{animation:none}}
 
 /* Question step */
 .qp{display:none}
@@ -274,14 +290,18 @@ blockquote footer{margin-top:3px;font-size:.86rem;color:var(--ink-soft)}
 @media (max-width:1180px){
 }
 @media (max-width:1100px){
-  .hero{--drop:0px;min-height:0;display:flex;flex-direction:column;padding-bottom:18px}
+  .hero,.hero[data-step="1"]{--drop:0px;min-height:0;display:flex;flex-direction:column;padding-bottom:18px}
   [data-step="4"].hero{min-height:0}
   .hero-copy,#step1{display:contents}
   .scrim{display:none}
   .rail{order:1;margin:12px var(--gutter) 10px}
   #step1>*{order:2;margin-inline:var(--gutter);position:relative;z-index:3}
-  #step1>.diag,#step1>.hero-actions{order:4}
-  .hero[data-step="1"] .stage{order:3}
+  #step1>.kicker{margin-top:26px}
+  #step1>h2{margin-top:8px}
+
+  #step1>.q,#step1>.hero-actions{order:5}
+  .console{order:4;position:relative;left:auto;right:auto;bottom:auto;margin:0 var(--gutter);padding:14px 16px}
+  .hero[data-step="1"] .stage{order:3;position:sticky;top:68px;z-index:6;height:clamp(206px,54vw,400px);background:var(--black)}
   .stage{order:2;position:relative;inset:auto;margin-top:10px;height:clamp(272px,70vw,470px)}
   .hero[data-step="2"] .stage,.hero[data-step="3"] .stage{position:sticky;top:68px;z-index:6;margin-top:0;background:var(--black);height:clamp(190px,46vw,320px)}
   .hero[data-step="4"] .stage{height:clamp(170px,40vw,260px);margin-top:0}
@@ -294,8 +314,6 @@ blockquote footer{margin-top:3px;font-size:.86rem;color:var(--ink-soft)}
   .fit-tag span{font-size:.76rem}
   .fit-tag b{font-size:1.4rem}
   .session-foot{order:9;margin-inline:var(--gutter)}
-  .diag{min-height:0}
-  .photo{width:112vw;right:-30vw;top:0;opacity:.5}
 }
 @media (max-width:960px){
   .why{grid-template-columns:1fr}
@@ -309,16 +327,17 @@ blockquote footer{margin-top:3px;font-size:.86rem;color:var(--ink-soft)}
   .rail button{padding:7px 6px 6px}
   .rail b{font-size:.9rem;letter-spacing:.02em}
   .rail small{font-size:.7rem}
-  .tune{grid-template-columns:146px minmax(0,1fr);gap:12px}
-  .dial{width:146px}
-  .dial-ctrl{gap:3px}
-  .dial-ctrl button{width:36px;height:42px}
-  .dial-ctrl output{font-size:.94rem}
-  .read-num{font-size:2rem}
-  .read-sub{font-size:.9rem}
-  .grip{width:50px;height:50px;margin:-25px 0 0 -25px}
-  .tag b{font-size:1rem}
-  .tag span{font-size:.78rem}
+  .task{margin-top:8px;font-size:1rem}
+  .grip-row{padding:0;gap:10px 14px;align-items:end;grid-template-columns:auto minmax(0,1fr)}
+  .grip-side{display:none}
+  .grip-say{padding:0}
+  .task .more{display:none}
+  .patch canvas{height:52px}
+  .grip-num b{font-size:2.6rem}
+  .grip-say{margin-top:6px;min-height:2.7em;font-size:.95rem}
+  .ctls{grid-template-columns:1fr;gap:14px;margin-top:6px}
+  .ctl-ends{margin-top:-4px}
+  .show-me{position:static;width:100%;margin-top:14px}
   .fields{grid-template-columns:1fr}
   .lines div{grid-template-columns:82px 1fr}
   .result{grid-template-columns:minmax(0,1fr) 92px}
@@ -403,58 +422,67 @@ blockquote footer{margin-top:3px;font-size:.86rem;color:var(--ink-soft)}
 <header class="site-header"></header>
 
 <main>
-<section class="hero" id="hero" data-step="1" aria-labelledby="h1">
-  <div class="photo" aria-hidden="true"><img src="/assets/hero-epynt.jpg" width="900" height="600" alt=""><small>Photo: Chris Huish</small></div>
+<section class="top" aria-labelledby="h1">
+  <img class="top-photo" src="/assets/hero-anglesey.jpg" srcset="/assets/hero-anglesey-900.jpg 900w, /assets/hero-anglesey.jpg 2000w" sizes="(max-width:760px) 100vw, 73vw" width="2000" height="1329" fetchpriority="high" alt="Caterham Seven cornering hard at Anglesey, with its front springs and dampers in view">
+  <div class="top-copy">
+    <h1 id="h1"><span class="kicker">Caterham and sports car suspension specialists</span> <span>Contact patch</span> <span class="g">is king</span></h1>
+    <p class="top-lede">Nitron and Penske suspension, with springs and damping specified around your car, your tyres and how you drive it.</p>
+    <div class="top-actions"><a class="btn" href="#step-3" data-go="3">Start your specification</a><a class="top-see" href="#hero">See why it matters</a></div>
+    <p class="top-makes"><a href="/caterham/">Caterham</a> <a href="/lotus-suspension/">Lotus</a> <a href="/porsche-suspension/">Porsche</a> <a href="/bmw-suspension/">BMW</a> <a href="/mazda-mx5-suspension/">Mazda MX-5</a> <a href="/alpine-suspension/">Alpine</a> <a href="/toyota-gr-yaris-suspension/">GR Yaris</a> <a href="/tvr-suspension/">TVR</a> <a href="/suspension-by-car/">All cars</a></p>
+  </div>
+</section>
+
+<section class="hero" id="hero" data-step="1" aria-label="Try it, then specify your car">
   <div class="stage" id="stage">
     <canvas id="cvGL" aria-hidden="true"></canvas>
     <canvas id="cvHero" role="img"></canvas>
-    <div class="tag tag-bad" id="tagBad"><b id="tagBadName"></b><span id="tagBadSub"></span></div>
-    <div class="tag tag-good" id="tagGood"><b>Balanced</b><span id="tagGoodSub"></span></div>
-    <div class="wipe" id="wipe"><div class="wipe-line" id="wipeLine"><span class="grip" id="grip" aria-hidden="true"><svg viewBox="0 0 32 18" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 3 9l7 7M22 2l7 7-7 7"/></svg></span></div></div>
     <div class="orbit" id="orbit"><span class="orbit-hint" id="orbitHint">Drag to turn the car</span></div>
     <div class="fit-tag" id="fitTag" hidden><span>Recommended for you</span><b id="fitName"></b></div>
-    <input class="vh" id="wipeRange" type="range" min="0" max="100" step="1" value="50" aria-label="Compare the problem with the balanced set-up">
   </div>
   <div class="scrim" aria-hidden="true"></div>
 
+  <div class="console" id="console" role="group" aria-label="Set up this car">
+    <div class="grip-row">
+      <div class="patch"><span>Contact patch</span><canvas id="cvPatch" aria-hidden="true"></canvas></div>
+      <p class="grip-num"><span>Consistency</span><b id="gripNum">0%</b></p>
+      <div class="grip-side">
+        <canvas class="trace" id="cvTrace" role="img" aria-label="Load on the tyre over time"></canvas>
+      </div>
+      <p class="grip-say" id="gripSay" aria-live="polite"><b id="gripName"></b> <span id="gripText"></span></p>
+    </div>
+    <div class="ctls">
+      <div class="ctl" data-ctl="spring">
+        <p class="ctl-top"><label for="inSpring">Wheel frequency</label><output for="inSpring" id="outSpring"></output></p>
+        <div class="track"><input id="inSpring" type="range" min="125" max="400" step="25" value="400"><span class="nudge" aria-hidden="true">Drag me</span></div>
+        <p class="ctl-ends" aria-hidden="true"><span>Softer</span><span>Stiffer</span></p>
+      </div>
+      <div class="ctl" data-ctl="damper">
+        <p class="ctl-top"><label for="inDamper">Damping</label><output for="inDamper" id="outDamper"></output></p>
+        <div class="track"><input id="inDamper" type="range" min="-24" max="0" step="1" value="-8"><span class="nudge" aria-hidden="true">Drag me</span></div>
+        <p class="ctl-ends" aria-hidden="true"><span>Less</span><span>More</span></p>
+      </div>
+    </div>
+    <button type="button" class="show-me" id="showMe">Show me</button>
+  </div>
+
   <div class="hero-copy" id="heroCopy">
     <ol class="rail" id="rail" aria-label="Your set-up session">
-      <li><button type="button" data-go="1"><b>1 Diagnose</b><small>What it does</small></button></li>
-      <li><button type="button" data-go="2"><b>2 Tune</b><small>Find the click</small></button></li>
-      <li><button type="button" data-go="3"><b>3 Specify</b><small>Your kit</small></button></li>
-      <li><button type="button" data-go="4"><b>4 Send</b><small>To Simon</small></button></li>
+      <li><button type="button" data-go="1"><b>1 Try it</b><small>Set up a car</small></button></li>
+      <li><button type="button" data-go="3"><b>2 Specify</b><small>Your kit</small></button></li>
+      <li><button type="button" data-go="4"><b>3 Send</b><small>To Simon</small></button></li>
     </ol>
 
     <div class="step" id="step1" tabindex="-1">
-      <p class="kicker">Caterham suspension specialist. Nitron &amp; Penske.</p>
-      <h1 id="h1"><span>A car that skips</span><span class="g">isn't fast</span></h1>
+      <p class="kicker">Try it yourself</p>
+      <h2 id="taskH">This corner is set up wrong. Can you fix it?</h2>
+      <p class="task" id="taskP"><span class="more">Spring and damping decide how well the tyre holds the road, whatever the car.</span> Move the sliders and watch the contact patch.</p>
       <div class="q">
-        <p class="q-label" id="qLabel">What does your car do over a bump?</p>
+        <p class="q-label" id="qLabel">What does your own car do?</p>
         <div class="chips" id="chips" role="group" aria-labelledby="qLabel"></div>
       </div>
-      <div class="diag" aria-live="polite">
-        <p class="diag-tag">Usual cause</p>
-        <p class="diag-name" id="diagName"></p>
-        <p class="diag-text" id="verdict"></p>
-      </div>
       <div class="hero-actions">
-        <a class="btn" href="#step-3" id="heroCta" data-go="3">Start your specification</a>
-        </div>
-    </div>
-
-    <div class="step" id="step2" tabindex="-1" hidden>
-      <h2 id="labH">Find the right click</h2>
-      <p class="step-lede" id="labIntro">A one-way damper with 24 clicks, from 0 at full hard to -24 at softest, on a <span id="labTitle"></span>. <span id="labHelp"></span></p>
-      <div class="tune">
-        <div class="dials" id="dials"></div>
-        <div><div class="read-num" id="labNum" aria-live="polite"></div><p class="read-sub" id="labSub"></p></div>
+        <a class="btn quiet" href="#step-3" id="heroCta" data-go="3">Start your specification</a>
       </div>
-      <div class="gauge" aria-hidden="true">
-        <div class="bar"></div>
-        <i id="gTarget"></i><i id="gYou"></i>
-        <b class="end l">Under-damped</b><b id="gTargetL">Balanced</b><b class="end r">Over-damped</b>
-      </div>
-      <div class="hero-actions"><a class="btn" href="#step-3" data-go="3" id="labNext">Next: your specification</a></div>
     </div>
 
     <div class="step" id="step3" tabindex="-1" hidden>
@@ -498,7 +526,7 @@ blockquote footer{margin-top:3px;font-size:.86rem;color:var(--ink-soft)}
       <button class="linkbtn" id="pause">Pause</button>
       <button class="linkbtn" id="modelBtn" aria-expanded="false" aria-controls="model">About this animation</button>
       <div class="model" id="model" hidden>
-        <p>An exaggerated illustration of how a corner behaves, shown in slow motion. It is not a simulation of your car. Both sides of the line are the same car on the same road.</p>
+        <p>An exaggerated illustration of how a corner behaves, shown in slow motion. It is not a simulation of your car. The right frequency depends on the car, its tyres and how it is used. The consistency figure belongs to the illustration.</p>
       </div>
     </div>
   </div>
@@ -652,22 +680,24 @@ const OPTIONS = {
 };
 const USES = {road:{label:"Fast road"},track:{label:"Track days"},ring:{label:"Nürburgring"},hill:{label:"Sprint & hillclimb"},race:{label:"Circuit racing"}};
 /* Springs and damper positions. */
-const SPRINGS = {soft:{lb:225},stiff:{lb:400}};
 const CAR = {corner:140,unsprung:25,motion:.57};
-const CLICKS_MAX = 24;
-const BALANCED = {225:-8,400:-1};
+/* The balanced click for a spring: a stiffer spring wants a firmer damper. */
+const balancedClick = lb => -8+(lb-225)/25;
 /* What the owner feels. Each one is shown against the balanced car. */
 const GOOD = {lb:225,click:-8};
+/* Each fault has one slider wrong, so there is one thing to put right. */
 const SYMPTOMS = {
-  skip:  {chip:"It skips over bumps", name:"Too much spring", lb:400, click:-1,
-          text:"The wheel skips more often and rebounds very fast, out of control. The right spring stays on the road.",
-          cta:["Next: your specification",3]},
-  float: {chip:"It floats after a bump", name:"Under-damped", lb:225, click:-24,
-          text:"Too little control. The body floats and the wheel bounces after each bump. The right click holds it.",
-          cta:["Next: find the right click",2]},
-  wooden:{chip:"It feels wooden", name:"Over-damped", lb:225, click:0,
-          text:"The damper barely moves. The wheel skips and stays off the road longer. The right click lets it work.",
-          cta:["Next: find the right click",2]}
+  skip:  {chip:"It skips over bumps", btn:"Skips: too much spring", name:"Too much spring", lb:400, click:-8, fix:"spring"},
+  float: {chip:"It floats after a bump", btn:"Floats: too little damping", name:"Under-damped", lb:225, click:-24, fix:"damper"},
+  wooden:{chip:"It feels wooden", btn:"Wooden: too much damping", name:"Over-damped", lb:225, click:0, fix:"damper"}
+};
+/* What the console says. */
+const SAYS = {
+  sp:["Frequency too high.","The tyre can't follow the road and the contact patch keeps unloading. Try a softer spring."],
+  ss:["Frequency too low.","The body heaves and runs out of travel, so the load swings. Try a stiffer spring."],
+  u: ["Not enough damping.","Body and wheel keep moving after the bump, so the load swings. Try more damping."],
+  o: ["Too much damping.","The damper barely moves, so the wheel can't drop back to the road. Try less damping."],
+  ok:["Consistent contact.","The spring carries the load, the damper controls it, and the tyre stays on the road."]
 };
 /* The other cars are filled in from src/data/cars.mjs when the site is built. */
 const OTHER_CARS = /*CARS*/[]/*END*/;
@@ -704,40 +734,44 @@ const bumpAt=j=>50+100*j;
 const ROADMAP=(()=>{ const a=new Float32Array(N*XS); for(let i=0;i<N*XS;i++){ let z=0; BUMP.forEach((A,j)=>z+=A*pulse(i/XS-bumpAt(j),16)); a[i]=z; } return a; })();
 const parab=(t,d,h)=>t>=0&&t<d?4*h*(t/d)*(1-t/d):0;
 const positionScale=c=>c>=-8?Math.pow(2,(c+8)/8):Math.pow(.4,(-8-c)/16);
-const damperRatio=(lb,c)=>positionScale(c)/positionScale(BALANCED[lb]);
+const damperRatio=(lb,c)=>positionScale(c)/positionScale(balancedClick(lb));
 const clamp01=x=>Math.max(0,Math.min(1,x));
 function stateOf(lb,click){ const r=Math.log(damperRatio(lb,click));
-  return {o:clamp01(r/Math.log(2)),u:clamp01(-r/Math.log(2.5)),sp:clamp01((lb-225)/175)}; }
+  return {o:clamp01(r/Math.log(2)),u:clamp01(-r/Math.log(2.5)),sp:clamp01((lb-225)/175),ss:clamp01((225-lb)/100)}; }
 const synthMemo={};
 function synth(lb,click){
   const key=lb+"/"+click; if(synthMemo[key]) return synthMemo[key];
-  const {o,u,sp}=stateOf(lb,click), plain=1-Math.max(o,u,sp);
+  const {o,u,sp,ss}=stateOf(lb,click), plain=1-Math.max(o,u,sp,ss);
   const zs=new Float32Array(N), zu=new Float32Array(N), ft=new Float32Array(N), x=new Float32Array(N), lift=new Float32Array(N);
   for(let i=0;i<N;i++){
-    const zr=ROADMAP[i*XS]; let hang=0, hops=0, bounce=0, base=0, wallow=0, jit=0, pul=0;
+    const zr=ROADMAP[i*XS]; let hang=0, hops=0, bounce=0, base=0, wallow=0, heave=0, jit=0, pul=0;
     BUMP.forEach((A,j)=>{
       const t=i-bumpAt(j); pul+=pulse(t,16);
       base+=A*.2*pulse(t-10,30);
       if(t>=4&&t<84){ const v=(t-4)/80; hang+=A*2.1*Math.sin(Math.PI*Math.pow(v,.55)); }
       let at=6; [[20,1.7],[15,1.2],[11,.8],[8,.45]].forEach(([d,h])=>{ hops+=parab(t-at,d,A*h); at+=d+2; });
       hops+=parab(t-70,11,A*.7)+parab(t-83,8,A*.35);
-      if(t>=0){ bounce+=parab(t-8,22,A*1.1)+parab(t-32,15,A*.5); wallow+=A*1.5*Math.exp(-t/48)*Math.cos(2*Math.PI*t/42); jit+=.005*Math.exp(-t/22)*Math.sin(t*1.5); }
+      if(t>=0){ bounce+=parab(t-8,22,A*1.1)+parab(t-32,15,A*.5); wallow+=A*1.5*Math.exp(-t/48)*Math.cos(2*Math.PI*t/42); jit+=.005*Math.exp(-t/22)*Math.sin(t*1.5); heave+=A*1.6*Math.exp(-t/70)*Math.cos(2*Math.PI*t/66); }
     });
-    const up=Math.max(o*hang,sp*hops,u*bounce); lift[i]=up;
+    /* a small error costs nothing, so there is a right answer to find rather than a single point */
+    const up=Math.max(0,o*hang-.016,sp*hops-.012,u*bounce-.004,ss*bounce*.9-.004); lift[i]=up;
     const h=zr+up;
     zu[i]=h+D0; x[i]=i*XS;
-    zs[i]=plain*base+o*h*.88+sp*(h*.55+jit)+(1-sp)*u*wallow*(1-o);
+    zs[i]=plain*base+o*h*.88+sp*(h*.55+jit)+(1-sp)*u*wallow*(1-o)+ss*(heave-.028);
   }
   for(let i=0;i<N;i++){
     let land=0; for(let k=1;k<7;k++) if(lift[(i-k+N)%N]>0&&lift[i]===0) land=Math.max(land,1-k/7);
-    ft[i]=lift[i]>0?0:1+.35*Math.min(1,ROADMAP[i*XS]/.03)+land*(.5+Math.max(o,sp)*1.1);
+    const mv=Math.max(u,ss)*(1-sp)*(1-o);
+    ft[i]=lift[i]>0?0:Math.max(.12,1-mv*13*(zs[i]+.02*ss)+.35*Math.min(1,ROADMAP[i*XS]/.03)+land*(.5+Math.max(o,sp)*1.1));
   }
-  return synthMemo[key]={zs,zu,ft,x,N,d0:D0,lift};
+  /* grip: how much of the time the tyre is on the road, less what the body throws away by moving about */
+  let on=0, mean=0, sway=0; for(let i=0;i<N;i++){ if(lift[i]<=0) on++; mean+=zs[i]/N; } for(let i=0;i<N;i++) sway+=(zs[i]-mean)**2/N;
+  const grip=Math.round(100*(on/N)*(1-Math.min(.6,Math.max(0,Math.sqrt(sway)-.006)*24))*(1-.4*sp*sp));
+  return synthMemo[key]={zs,zu,ft,x,N,d0:D0,lift,grip};
 }
 let RUN=null;
 function runFor(){
-  const st=SPRINGS.stiff.lb, so=SPRINGS.soft.lb;
-  return RUN||(RUN={road:ROADMAP,stiff:synth(st,BALANCED[st]),spec:synth(so,BALANCED[so])});
+  return RUN||(RUN={road:ROADMAP});
 }
 
 /* ---------- Drawing ---------- */
@@ -768,20 +802,10 @@ function solveCorner(hubY,bo){
   }
   return out;
 }
-function drawTrace(g,w,h,data,i,traceH,col){
-  const th2=traceH-8, ty0=h-4, span=600, step=w/span;
-  g.fillStyle="#0c0d0c"; g.fillRect(0,h-traceH-2,w,traceH+2);
-  g.lineWidth=1.5; g.lineCap="round"; let prev=null; g.beginPath();
-  for(let k=0;k<=span;k+=2){const q=(i-span+k+data.N*4)%data.N,v=Math.min(2,data.ft[q]),off=v<=0,x=k*step,y=ty0-v/2*th2;
-    if(off!==prev){ if(prev!==null){g.lineTo(x,y);g.strokeStyle=prev?"#FF5A45":col;g.lineWidth=prev?3:1.5;g.stroke();g.beginPath()} g.moveTo(x,y); prev=off } else g.lineTo(x,y) }
-  g.strokeStyle=prev?"#FF5A45":col; g.lineWidth=prev?3:1.5; g.stroke();
-  g.font="500 11px Barlow,sans-serif"; const lab="Tyre load", lw=g.measureText(lab).width+10;
-  g.fillStyle="#0c0d0c"; g.fillRect(0,h-traceH-2,lw,15); g.fillStyle="#b9bdb6"; g.textAlign="left"; g.fillText(lab,5,h-traceH+9);
-}
 function drawAxle(g,w,h,run,data,pos,col,L,clip){
   g.save();
   if(clip){ g.beginPath(); g.rect(clip[0],0,clip[1]-clip[0],h); g.clip(); }
-  const {half,traceH,gy,s,cx}=L, mag=2.3, n=run.road.length;
+  const {half,gy,s,cx}=L, mag=2.3, n=run.road.length;
   const i=Math.floor(pos)%data.N, iL=(i+Math.floor(data.N*.37))%data.N;
   const road=q=>run.road[((Math.round(data.x[q])%n)+n)%n];
   const zsR=data.zs[i], zsL=half?zsR:data.zs[iL], mid=(zsR+zsL)/2*mag, roll=(zsR-zsL)/2*mag*.3;
@@ -859,14 +883,13 @@ function drawAxle(g,w,h,run,data,pos,col,L,clip){
       g.fillStyle="#FF5A45"; g.font=`600 ${half?12:Math.max(14,Math.min(19,s*.03))}px 'Barlow Condensed',sans-serif`; g.textAlign=half?"right":sg>0?"right":"left";
       g.fillText(half||L.labelTop?"TYRE OFF":"TYRE OFF THE ROAD",half?w-4:hub[0]+sg*tw*.6,Math.max(L.labelTop||13,hub[1]-GEO.R*s-7)); }
   }
-  drawTrace(g,w,h,data,i,traceH,col);
   g.restore();
 }
 
 /* ---------- Playback ---------- */
 const S={use:null,chassis:null,tyres:null,style:null,value:null,springs:"std",ride:"none",adjuster:"sweep",symptom:null};
 let pos=0, playing=!reduce, last=0, visible=true, raf=0, rigVis=true, step=1;
-const cam={z:1,f:0,x:null,az:-.14,el:.1,dist:1,tx:0,ty:.42,tz:0};
+const cam={z:1.15,f:.46,x:null,az:-.62,el:.17,dist:.72,tx:.5,ty:.34,tz:0,drop:null};
 let gl=null, slowT=0, slowN=0, slowDone=false;
 const SLOW=1/8;
 function col(){return getComputedStyle(document.documentElement).getPropertyValue("--green").trim()||"#5CB85C"}
@@ -874,7 +897,7 @@ const GREEN=col();
 function frame(t){
   raf=0; if(!playing||!visible||document.hidden){return}
   if(last) pos+=Math.min(60,t-last)/1000*REC_HZ*SLOW;
-  const dt=last?Math.min(60,t-last):0; if(gl&&last&&!slowDone){ slowT+=t-last; if(++slowN===90){ if(slowT/90>42){ gl.lighten(); slowDone=true; } slowT=slowN=0; } } last=t; stepSweep(t); stepCam(dt); paint(); raf=requestAnimationFrame(frame);
+  const dt=last?Math.min(60,t-last):0; if(gl&&last&&!slowDone){ slowT+=t-last; if(++slowN===90){ if(slowT/90>42){ gl.lighten(); slowDone=true; } slowT=slowN=0; } } last=t; stepGlide(t); stepCam(dt); paint(); raf=requestAnimationFrame(frame);
 }
 function start(){ last=0; if(!raf&&playing) raf=requestAnimationFrame(frame); }
 function paint(){ if(rigVis) paintHero(); }
@@ -882,60 +905,69 @@ function worstMoment(d,road){ let best=0,bv=-1; for(let i=0;i<d.N;i++){ const v=
 const $=id=>document.getElementById(id);
 
 
-/* ---------- Hero: symptom and the dragged line ----------
-   wipeAt runs from 1, all problem, to 0, all balanced. 0.5 is the car's centreline. */
-let symptom="skip", wipeAt=.5, sweep=null, wipeL=null;
+/* ---------- Hero: the camera ---------- */
 const easeOut=t=>1-Math.pow(1-t,3);
 /* The camera. z is zoom, f is the point of the car in the middle of the shot, in metres from the centreline. */
-const SHOTS={1:{z:1,f:0},2:{z:1.4,f:.46},3:{z:1.75,f:.42},4:{z:1.3,f:.46},5:{z:1.75,f:.42}};
+const SHOTS={1:{z:1.15,f:.46},2:{z:1.4,f:.46},3:{z:1.75,f:.42},4:{z:1.3,f:.46},5:{z:1.75,f:.42}};
 const viewKey=()=>step===3&&typeof qi!=="undefined"&&qi===5?5:step;
 /* 3D shots: az and el are the camera's angles in radians, dist is relative to the opening shot, t is what it looks at. */
-const VIEWS={1:{az:-.14,el:.1,dist:1,tx:0,ty:.42,tz:0},2:{az:-.3,el:.14,dist:.6,tx:.52,ty:.36,tz:0},3:{az:-.2,el:.06,dist:.46,tx:.44,ty:.38,tz:0},5:{az:.2,el:.16,dist:.5,tx:.4,ty:.42,tz:-.02},4:{az:-.34,el:.2,dist:.66,tx:.52,ty:.36,tz:0}};
+const VIEWS={1:{az:-.62,el:.17,dist:.72,tx:.5,ty:.34,tz:0},2:{az:-.3,el:.14,dist:.6,tx:.52,ty:.36,tz:0},3:{az:-.2,el:.06,dist:.46,tx:.44,ty:.38,tz:0},5:{az:.2,el:.16,dist:.5,tx:.4,ty:.42,tz:-.02},4:{az:-.34,el:.2,dist:.66,tx:.52,ty:.36,tz:0}};
 const wideNow=()=>matchMedia("(min-width:1101px)").matches;
 function shotX(w){
   if(!wideNow()) return w/2;
   const hero=$("hero").getBoundingClientRect(), edge=$("heroCopy").getBoundingClientRect().right-hero.left+12;
   const end=step===4&&!$("spec").hidden?$("spec").getBoundingClientRect().left-hero.left:w;
-  return edge+(end-edge)/2;
+  return edge+(end-edge)*.5;
 }
 function stepCam(dt){ const t=SHOTS[viewKey()], k=dt?1-Math.exp(-dt/230):1, w=$("cvHero").getBoundingClientRect().width, x=shotX(w);
-  cam.z+=(t.z-cam.z)*k; cam.f+=(t.f-cam.f)*k; const u=VIEWS[viewKey()]; const dk=dt?1-Math.exp(-dt/200):1; if(!orbit.drag){ orbit.az*=1-dk*(orbit.keep?0:1); orbit.el*=1-dk*(orbit.keep?0:1); } ["az","el","dist","tx","ty","tz"].forEach(n=>cam[n]+=(u[n]-cam[n])*k); cam.x=cam.x===null?x:cam.x+(x-cam.x)*k; }
+  cam.z+=(t.z-cam.z)*k; cam.f+=(t.f-cam.f)*k; const u=VIEWS[viewKey()]; const dk=dt?1-Math.exp(-dt/200):1; if(!orbit.drag){ orbit.az*=1-dk*(orbit.keep?0:1); orbit.el*=1-dk*(orbit.keep?0:1); } ["az","el","dist","tx","ty","tz"].forEach(n=>cam[n]+=(u[n]-cam[n])*k); const dr=dropPx(); cam.drop=cam.drop===null?dr:cam.drop+(dr-cam.drop)*k; cam.x=cam.x===null?x:cam.x+(x-cam.x)*k; }
 function heroLayout(w,h){
-  const wide=wideNow(), traceH=!wide&&h<260?30:wide?60:44, gy=h-traceH-(wide?22:10);
+  const wide=wideNow(), gy=h-(wide?(step===1?$("console").offsetHeight+70:82):14);
   const hero=$("hero").getBoundingClientRect(), edge=$("heroCopy").getBoundingClientRect().right-hero.left+12;
   const base=wide?Math.min((gy-64)/.70,(w-edge)/1.62):Math.min((gy-30)/.72,w/1.6), top=(gy-10)/.64;
   const s=Math.min(base*cam.z,Math.max(base,top));
   if(cam.x===null) cam.x=shotX(w);
-  return {half:false,traceH,gy,s,cx:cam.x-cam.f*s,labelTop:wide?0:(step===1?58:13)};
+  return {half:true,gy,s,cx:cam.x-cam.f*s,labelTop:wide?0:(step===1?58:13)};
 }
 function paintHero(){
   const c=$("cvHero"), {w,h,d}=size(c), g=c.getContext("2d"); g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h);
-  const L=heroLayout(w,h), r=runFor(), good=synth(GOOD.lb,GOOD.click), p=SYMPTOMS[symptom];
-  const ok=step!==2||ratingFor(G.lb,clickOf(G.v))==="Balanced", one=step===1?null:{data:step===2?(labData||good):good,col:ok?GREEN:PALE};
-  if(!gl){
-    if(step===1){
-      const x0=L.cx-.8*L.s, x1=Math.min(w-4,L.cx+.8*L.s), x=splitX(x0,x1,w);
-      wipeL={x0,x1};
-      drawAxle(g,w,h,r,synth(p.lb,p.click),pos,PALE,L,[0,x]);
-      drawAxle(g,w,h,r,good,pos,GREEN,L,[x,w]);
-      placeWipe(x0,x1,w,h);
-    } else drawAxle(g,w,h,r,one.data,pos,one.col,L,null);
-    return;
-  }
+  const L=heroLayout(w,h), r=runFor(), data=step===1?synth(T.lb,T.click):synth(GOOD.lb,GOOD.click), tint=gripColour(data.grip);
+  if(!gl){ if(step===1) drawContact(data,Math.floor(pos)%data.N,tint); drawAxle(g,w,h,r,data,pos,tint,L,[wideNow()?$("heroCopy").getBoundingClientRect().right-$("hero").getBoundingClientRect().left+12:0,w]); return; }
   const dpr=Math.min(devicePixelRatio||1,2), hero=$("hero").getBoundingClientRect();
   const room=wideNow()?w-($("heroCopy").getBoundingClientRect().right-hero.left+12):w;
-  const [x0,x1]=gl.view(w,h,dpr,{...cam,sx:cam.x,az:cam.az+orbit.az+(reduce?0:Math.sin(pos/900)*.035),el:Math.max(.02,cam.el+orbit.el)},Math.min(room,w),L.traceH,dropPx());
-  const bad=synth(p.lb,p.click), N=good.N, i=Math.floor(pos)%N, iL=(i+Math.floor(N*.37))%N;
-  let layers;
-  if(step===1){ const x=splitX(x0,x1,w); wipeL={x0,x1}; layers=[{data:bad,col:PALE,a:0,b:x},{data:good,col:GREEN,a:x,b:w}]; placeWipe(x0,x1,w,h); }
-  else layers=[{data:one.data,col:one.col,a:0,b:w}];
+  if(cam.drop===null) cam.drop=dropPx();
+  gl.view(w,h,dpr,{...cam,dist:cam.dist*(!wideNow()?1.12:step===1?Math.max(1,h/(h-$("console").offsetHeight-40)/1.62):1),sx:cam.x,az:cam.az+orbit.az+(reduce?0:Math.sin(pos/900)*.035),el:Math.max(.02,cam.el+orbit.el)},Math.min(room,w),0,cam.drop);
+  const N=data.N, i=Math.floor(pos)%N, iL=i;
   syncKit();
-  const marks=gl.render(layers,i,iL,r.road,pos,N);
-  layers.forEach(l=>{ g.save(); g.beginPath(); g.rect(l.a,0,l.b-l.a,h); g.clip(); drawTrace(g,w,h,l.data,i,L.traceH,l.col); g.restore(); });
-  g.fillStyle="#FF5A45"; g.font=`600 ${w<500?14:18}px 'Barlow Condensed',sans-serif`; g.textAlign="center";
-  marks.forEach(m=>{ if(m.x<m.a||m.x>m.b) return; g.fillText(w<500?"TYRE OFF":"TYRE OFF THE ROAD",m.x,Math.max(16,m.y-8)); });
+  const marks=gl.render([{data,col:tint,a:0,b:w}],i,iL,r.road,pos,N);
+  g.fillStyle="#FF5A45"; g.font=`600 ${w<500?15:20}px 'Barlow Condensed',sans-serif`; g.textAlign="center";
+  marks.forEach(m=>g.fillText(w<500?"TYRE OFF":"TYRE OFF THE ROAD",m.x,Math.max(16,m.y-8)));
+  if(step===1&&T.part) pointAt(g,gl.spot(T.part),w<500);
+  if(step===1) drawContact(data,i,tint);
 }
-const splitX=(x0,x1,w)=>wipeAt>=.995?w:wipeAt<=.005?0:x0+(x1-x0)*wipeAt;
+/* The contact patch from above, and the load on it over the last few bumps. */
+function drawContact(d,i,col){
+  const a=$("cvPatch"), A=size(a), g=a.getContext("2d"), v=d.ft[i], w=A.w, h=A.h; g.setTransform(A.d,0,0,A.d,0,0); g.clearRect(0,0,w,h);
+  g.strokeStyle="#50554f"; g.setLineDash([4,4]); g.lineWidth=1.5; g.strokeRect(w*.14,h*.2,w*.72,h*.6); g.setLineDash([]);
+  if(v<=0){ g.fillStyle="#FF5A45"; g.font="600 15px 'Barlow Condensed',sans-serif"; g.textAlign="center"; g.fillText("NO CONTACT",w/2,h/2+5); }
+  else { const ph=h*.6*Math.min(1.55,Math.max(.15,v)), y=(h-ph)/2, pw=w*.72; g.fillStyle=v<.6||v>1.75?"#E0B23C":"#5CB85C"; g.beginPath(); g.roundRect((w-pw)/2,y,pw,ph,Math.min(8,ph/2)); g.fill();
+    g.fillStyle="rgba(10,10,10,.45)"; [.33,.67].forEach(f=>g.fillRect((w-pw)/2+pw*f-2,y,4,ph)); }
+  const b=$("cvTrace"), B=size(b), k=b.getContext("2d"), W=B.w, H=B.h, n=300; k.setTransform(B.d,0,0,B.d,0,0); k.clearRect(0,0,W,H);
+  const Y=u=>H-5-Math.min(2.4,u)/2.4*(H-10);
+  k.strokeStyle="#50554f"; k.setLineDash([4,4]); k.lineWidth=1; k.beginPath(); k.moveTo(0,Y(1)); k.lineTo(W,Y(1)); k.stroke(); k.setLineDash([]);
+  for(let q=1;q<=n;q++){ const m=(i-n+q+d.N*2)%d.N, u=d.ft[m], u0=d.ft[(m-1+d.N)%d.N]; k.strokeStyle=u<=0?"#FF5A45":d.grip>=WON?GREEN:PALE; k.lineWidth=u<=0?3:2; k.beginPath(); k.moveTo((q-1)/n*W,Y(u0)); k.lineTo(q/n*W,Y(u)); k.stroke(); }
+  k.font="500 12px Barlow,sans-serif"; k.fillStyle="#0c0d0c"; k.fillRect(0,0,64,17); k.fillStyle="#b9bdb6"; k.textAlign="left"; k.fillText("Tyre load",6,13);
+}
+/* A label on the part the slider changes. */
+function pointAt(g,p,small){
+  const len=small?44:80, x=p.x-len, y=Math.max(30,p.y-len*.6), text=T.part==="spring"?"SPRING":"DAMPER";
+  g.strokeStyle=g.fillStyle="#fff"; g.lineWidth=2; g.beginPath(); g.moveTo(p.x,p.y); g.lineTo(x,y); g.stroke();
+  g.beginPath(); g.arc(p.x,p.y,5,0,7); g.fill();
+  g.font=`600 ${small?14:19}px 'Barlow Condensed',sans-serif`; const tw=g.measureText(text).width+14;
+  g.fillRect(x-tw/2,y-(small?20:25),tw,small?20:25); g.fillStyle="#0a0a0a"; g.textAlign="center"; g.fillText(text,x,y-(small?5:6));
+}
+const mix=(a,b,t)=>"#"+[0,2,4].map(n=>{ const x=parseInt(a.substr(n,2),16), y=parseInt(b.substr(n,2),16); return Math.round(x+(y-x)*t).toString(16).padStart(2,"0"); }).join("");
+const gripColour=n=>n>=WON?GREEN:n<65?mix("FF5A45","E0B23C",Math.max(0,n-25)/40):mix("E0B23C","8FC45A",(n-65)/(WON-65));
 const PALE="#d6d9d3";
 /* The recommended kit, fitted to the model. Colours follow the kit photos. */
 const LOOKS={
@@ -961,44 +993,59 @@ function syncKit(){
     if(t>=1){ gl.scan(null); scanNext=null; } else gl.scan(t); }
 }
 function refreshFit(){ const id=wantKit(); $("fitTag").hidden=!(id&&step===3); if(id) $("fitName").textContent=kitName(id); }
-const dropPx=()=>wideNow()?Math.max(52,Math.min(120,innerHeight*.115)):0;
-function placeWipe(x0,x1,w,h){
-  const wipe=$("wipe"), x=x0+(x1-x0)*wipeAt;
-  wipe.style.left=x0+"px"; wipe.style.width=(x1-x0)+"px";
-  $("wipeLine").style.left=(x-x0)+"px";
-  $("grip").style.top=(h*.56+dropPx())+"px";
-  const top=(wideNow()?Math.round(document.querySelector(".photo").offsetHeight+6):8)+"px", a=$("tagBad"), b=$("tagGood");
-  a.style.left=Math.max(10,x0)+"px"; a.style.top=top; b.style.right=Math.max(10,w-x1)+"px"; b.style.top=top;
-  a.style.opacity=wipeAt>.3?1:0; b.style.opacity=wipeAt<.7?1:0;
+const dropPx=()=>!wideNow()?0:step===1?-($("console").offsetHeight+30)*.5:Math.max(52,Math.min(120,innerHeight*.115));
+/* ---------- Try it ----------
+   T is the car on screen. The sliders are the only thing that changes it. */
+var WON=95, T={fault:"skip",lb:SYMPTOMS.skip.lb,click:SYMPTOMS.skip.click,part:SYMPTOMS.skip.fix,moved:false,won:false};
+let labSummary="", glide=null;
+const TASK=$("taskP").innerHTML;
+function tryRender(){
+  const d=synth(T.lb,T.click), st=stateOf(T.lb,T.click), ok=d.grip>=WON, c=$("console");
+  const worst=Object.keys(st).sort((a,b)=>st[b]-st[a])[0], say=SAYS[ok?"ok":worst];
+  $("inSpring").value=T.lb; $("inDamper").value=T.click;
+  $("outSpring").textContent=freqOf(T.lb).toFixed(2)+" Hz"; $("outDamper").textContent="Click "+T.click;
+  $("inSpring").setAttribute("aria-valuetext",freqOf(T.lb).toFixed(2)+" hertz"); $("inDamper").setAttribute("aria-valuetext","Click "+T.click);
+  $("gripNum").textContent=d.grip+"%"; c.style.setProperty("--grip",gripColour(d.grip));
+  if($("gripName").textContent!==say[0]){ $("gripName").textContent=say[0]; $("gripText").textContent=say[1]; }
+  document.querySelectorAll(".ctl").forEach(x=>{ x.classList.toggle("hint",!T.moved&&!glide&&x.dataset.ctl===SYMPTOMS[T.fault].fix);
+    const i=x.querySelector("input"), f=(i.value-i.min)/(i.max-i.min); x.style.setProperty("--at",`calc(${f*100}% + ${(19-38*f).toFixed(1)}px)`); });
+  $("showMe").textContent=ok?"Show it wrong":"Show me";
+  document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===T.fault));
+  $("heroCta").textContent=T.won?"Now specify yours":"Start your specification"; $("heroCta").classList.toggle("quiet",!T.won);
+  $("taskH").textContent=ok&&T.won?"Fixed. Same car, same road.":"This corner is set up wrong. Can you fix it?";
+  const tp=ok&&T.won?"That is the difference the right set-up makes. Press Show it wrong to compare.":TASK; if($("taskP").innerHTML!==tp) $("taskP").innerHTML=tp;
+  if(T.moved) labSummary=freqOf(T.lb).toFixed(2)+" Hz, click "+T.click+", "+d.grip+"% consistency"+(ok?", balanced":"");
+  $("cvHero").setAttribute("aria-label","Animated front corner of a car, with one wheel, spring and damper, on a bumpy road. "+say.join(" "));
+  if(!playing) paint();
 }
-function setWipe(v){ wipeAt=Math.max(0,Math.min(1,v)); const r=$("wipeRange"); r.value=Math.round(wipeAt*100); r.setAttribute("aria-valuetext",wipeAt>.66?"Mostly the problem":wipeAt<.34?"Mostly the balanced set-up":"Half and half"); }
-function startSweep(){ if(!playing||reduce){ setWipe(.5); return; } sweep={t0:0,from:1}; setWipe(1); }
-function stepSweep(t){ if(!sweep) return; if(!sweep.t0) sweep.t0=t; const k=(t-sweep.t0-700)/1300; if(k<=0) return; if(k>=1){ setWipe(.5); sweep=null; return; } setWipe(1-.5*easeOut(k)); }
-function renderSymptom(){
-  const p=SYMPTOMS[symptom];
-  document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===symptom));
-  $("diagName").textContent=p.name; $("verdict").textContent=p.text;
-  [["heroCta",p.cta]].forEach(([id,a])=>{ const e=$(id); e.textContent=a[0]; e.dataset.go=a[1]; e.href="#step-"+a[1]; });
-  $("tagBadName").textContent=p.name;
-  $("tagBadSub").textContent=p.lb+" lb/in, "+freqOf(p.lb).toFixed(2)+" Hz, click "+p.click;
-  $("tagGoodSub").textContent=GOOD.lb+" lb/in, "+freqOf(GOOD.lb).toFixed(2)+" Hz, click "+GOOD.click;
-  $("cvHero").setAttribute("aria-label","Animated double wishbone front suspension. One side of the line shows "+p.name.toLowerCase()+", the other shows the balanced set-up.");
+function checkWon(){
+  const ok=synth(T.lb,T.click).grip>=WON, c=$("console");
+  if(ok&&!T.won){ T.won=true; c.classList.remove("won"); void c.offsetWidth; c.classList.add("won"); if(navigator.vibrate) navigator.vibrate(30); renderRail(); tryRender(); }
 }
-function pickSymptom(k){
-  symptom=k; S.symptom=k; renderSymptom();
-  if(!G.moved){ G.v=SYMPTOMS[k].click===0?POS-1:0; labRender(); }
-  renderSpec(); renderRail(); startSweep(); if(!playing) pos=worstMoment(synth(SYMPTOMS[k].lb,SYMPTOMS[k].click),runFor().road); paint();
+function pickFault(k){
+  const f=SYMPTOMS[k]; T.fault=k; T.moved=false; T.part=f.fix; S.symptom=k;
+  glideTo(f.lb,f.click); if(!playing) pos=worstMoment(synth(f.lb,f.click),runFor().road);
+  renderSpec(); renderRail();
 }
-$("chips").innerHTML=Object.entries(SYMPTOMS).map(([k,p])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="false">${p.chip}</button>`).join("");
-$("chips").addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(b) pickSymptom(b.dataset.k); });
-{
-  let drag=false; const w=$("wipe");
-  const move=e=>{ if(!wipeL) return; sweep=null; setWipe((e.clientX-w.getBoundingClientRect().left)/(wipeL.x1-wipeL.x0)); if(!playing) paint(); };
-  w.addEventListener("pointerdown",e=>{ drag=true; w.setPointerCapture&&w.setPointerCapture(e.pointerId); move(e); });
-  w.addEventListener("pointermove",e=>{ if(drag) move(e); });
-  ["pointerup","pointercancel"].forEach(t=>w.addEventListener(t,()=>drag=false));
-  $("wipeRange").addEventListener("input",e=>{ sweep=null; setWipe(+e.target.value/100); if(!playing) paint(); });
+/* Move the sliders by themselves, so the visitor sees what changed. */
+function glideTo(lb,click,done){
+  if(reduce||!playing){ T.lb=lb; T.click=click; if(done) done(); tryRender(); return; }
+  glide={t0:0,lb0:T.lb,c0:T.click,lb,click,done}; tryRender();
 }
+function stepGlide(t){
+  if(!glide) return; const q=glide; if(!q.t0) q.t0=t; const k=Math.min(1,(t-q.t0)/900), e=1-Math.pow(1-k,3);
+  T.lb=Math.round((q.lb0+(q.lb-q.lb0)*e)/25)*25; T.click=Math.round(q.c0+(q.click-q.c0)*e);
+  if(k===1){ glide=null; if(q.done) q.done(); } tryRender();
+}
+$("chips").innerHTML=Object.entries(SYMPTOMS).map(([k,p])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="false">${p.btn}</button>`).join("");
+$("chips").addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(b) pickFault(b.dataset.k); });
+[["inSpring","lb","spring"],["inDamper","click","damper"]].forEach(([id,key,part])=>{
+  $(id).addEventListener("input",e=>{ glide=null; T[key]=+e.target.value; T.moved=true; T.part=part; tryRender(); checkWon(); });
+});
+$("showMe").onclick=()=>{
+  const f=SYMPTOMS[T.fault];
+  if(synth(T.lb,T.click).grip>=WON) glideTo(f.lb,f.click); else { T.moved=true; T.part=f.fix; glideTo(GOOD.lb,GOOD.click,()=>checkWon()); }
+};
 
 $("pause").onclick=e=>{ playing=!playing; e.target.textContent=playing?"Pause":"Play"; if(playing) start(); };
 $("modelBtn").onclick=e=>{ const m=$("model"), o=m.hidden; m.hidden=!o; e.target.setAttribute("aria-expanded",o); };
@@ -1007,77 +1054,23 @@ new IntersectionObserver(es=>{ rigVis=es[0].isIntersecting; seen(); }).observe($
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden) start(); });
 addEventListener("resize",()=>paint());
 
-/* ---------- Damper test ---------- */
-var POS=CLICKS_MAX+1;                 /* dial positions: 0 is -24 softest, 24 is 0 full hard */
-const clickOf=v=>v-CLICKS_MAX;
-var G={v:0,lb:SPRINGS.soft.lb,moved:false};
-let labSummary="", labData=null;
-function dialSVG(){
-  let ticks="",knurl="";
-  for(let i=0;i<POS;i++){const a=(-135+270*i/(POS-1))*Math.PI/180,m=i%4===0,r0=m?84:88;
-    ticks+=`<line x1="${(100+Math.sin(a)*r0).toFixed(1)}" y1="${(100-Math.cos(a)*r0).toFixed(1)}" x2="${(100+Math.sin(a)*96).toFixed(1)}" y2="${(100-Math.cos(a)*96).toFixed(1)}" stroke="${m?"#d6d9d3":"#6d726c"}" stroke-width="2"/>`;}
-  for(let i=0;i<54;i++){const a=i/54*2*Math.PI;knurl+=`<line x1="${(100+Math.sin(a)*62).toFixed(1)}" y1="${(100-Math.cos(a)*62).toFixed(1)}" x2="${(100+Math.sin(a)*74).toFixed(1)}" y2="${(100-Math.cos(a)*74).toFixed(1)}" stroke="#0d0f0d" stroke-width="2.4"/>`;}
-  return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="kn" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#7c827b"/><stop offset=".55" stop-color="#3b3f3b"/><stop offset="1" stop-color="#191b19"/></radialGradient></defs>${ticks}<circle cx="100" cy="104" r="76" fill="#000" opacity=".5"/><g class="knob"><circle cx="100" cy="100" r="74" fill="url(#kn)"/>${knurl}<circle cx="100" cy="100" r="58" fill="url(#kn)" stroke="#0d0f0d" stroke-width="2"/><rect x="96.5" y="42" width="7" height="30" fill="#5CB85C"/></g></svg>`;
-}
-function makeDial(host,name,get,set){
-  const w=document.createElement("div"); w.className="dial";
-  w.innerHTML=`<p class="dial-name">${name}</p>${dialSVG()}<div class="dial-ctrl"><button type="button" aria-label="${name}: softer">-</button><output></output><button type="button" aria-label="${name}: firmer">+</button></div><input class="vh" type="range" min="0" max="${POS-1}" step="1" aria-label="${name}, click position">`;
-  host.append(w);
-  const knob=w.querySelector(".knob"), out=w.querySelector("output"), rng=w.querySelector("input"), svg=w.querySelector("svg"), [lo,hi]=w.querySelectorAll("button");
-  const draw=()=>{ const v=get(), t="Click "+clickOf(v); knob.style.transform=`rotate(${-135+270*v/(POS-1)}deg)`; out.textContent=t; rng.value=v; rng.setAttribute("aria-valuetext",t); };
-  const put=v=>{ v=Math.max(0,Math.min(POS-1,v)); if(v===get()) return; set(v); draw(); if(navigator.vibrate) navigator.vibrate(4); labUpdate(); };
-  lo.onclick=()=>put(get()-1); hi.onclick=()=>put(get()+1); rng.oninput=()=>put(+rng.value);
-  let drag=false;
-  const fromPointer=e=>{ const b=svg.getBoundingClientRect(), dx=e.clientX-(b.left+b.width/2), dy=e.clientY-(b.top+b.height/2);
-    let ang=Math.atan2(dx,-dy)*180/Math.PI; ang=Math.max(-135,Math.min(135,ang)); put(Math.round((ang+135)/270*(POS-1))); };
-  svg.addEventListener("pointerdown",e=>{ drag=true; svg.setPointerCapture&&svg.setPointerCapture(e.pointerId); rng.focus({preventScroll:true}); fromPointer(e); });
-  svg.addEventListener("pointermove",e=>{ if(drag) fromPointer(e); });
-  ["pointerup","pointercancel"].forEach(t=>svg.addEventListener(t,()=>drag=false));
-  draw();
-}
-function ratingFor(lb,click){ const b=BALANCED[lb]; return click===b?"Balanced":click<b?"Under-damped":"Over-damped"; }
-function describe(lb,click){
-  const r=ratingFor(lb,click);
-  if(r==="Balanced") return "The damper is working and the tyre stays on the road.";
-  if(r==="Over-damped") return "The damper barely moves. The wheel skips and stays off the road longer.";
-  return "Too little control. The body floats and the wheel bounces after each bump.";
-}
-function labRender(){
-  $("labTitle").textContent=G.lb+" lb/in spring";
-  $("labHelp").textContent=(G.v===POS-1?"It starts at full hard.":"It starts at its softest.")+" Find the click where the tyre stays on the road.";
-  const host=$("dials"); host.innerHTML="";
-  makeDial(host,"Adjuster",()=>G.v,v=>{G.v=v;G.moved=true;renderRail()});
-  labUpdate();
-}
-function labUpdate(){
-  const click=clickOf(G.v);
-  labData=synth(G.lb,click);
-  $("labNum").textContent=ratingFor(G.lb,click);
-  $("labSub").textContent=describe(G.lb,click);
-  if(G.moved) labSummary=`Stopped at click ${click}, ${ratingFor(G.lb,click).toLowerCase()}`;
-  const r=Math.log(damperRatio(G.lb,click)); $("gTarget").style.left="50%";
-  $("gYou").style.left=(Math.max(0,Math.min(1,.5+r/2.4))*100)+"%";
-  paint();
-}
-function labReset(){ labRender(); }
-
 /* ---------- Session steps ---------- */
 function canSend(){ return !!recommend(S); }
 function renderRail(){
-  const did={1:!!S.symptom,2:G.moved,3:canSend(),4:false};
+  const did={1:T.won,3:canSend(),4:false};
   document.querySelectorAll("#rail button").forEach(b=>{ const n=+b.dataset.go;
     b.dataset.state=did[n]?"done":"";
     if(n===step) b.setAttribute("aria-current","step"); else b.removeAttribute("aria-current"); });
 }
 function go(n,push=true){
+  if(n===2) n=1;
   if(n===4&&!canSend()) n=3;
   if(n===3){ const first=QS.findIndex(id=>!document.querySelector(`#${id} input:checked`)); showQ(first<0?5:first); }
   step=n; const h=$("hero"); h.dataset.step=n;
-  [1,2,3,4].forEach(i=>$("step"+i).hidden=i!==n);
-  $("spec").hidden=n!==4; $("wipeRange").hidden=n!==1;
+  [1,3,4].forEach(i=>$("step"+i).hidden=i!==n);
+  $("spec").hidden=n!==4;
   orbit.keep=false; refreshFit(); renderRail();
   if(push&&history.pushState) history.pushState({step:n},"","#step-"+n);
-  if(n===1&&playing) startSweep();
   if(!playing||!rigVis) stepCam(0);
   const r=h.getBoundingClientRect();
   if(push&&(r.top<0||r.top>120)) scrollTo({top:scrollY+r.top-70,behavior:reduce?"auto":"smooth"});
@@ -1201,7 +1194,7 @@ $("sendForm").addEventListener("submit",e=>{
     "Starting point: "+(k?kitName(id):"Not reached"),
     "Options: "+(t&&t.extras.length?t.extras.join(", "):"None"),
     "Guide price: "+(t?"From £"+t.n.toLocaleString("en-GB")+" + VAT & shipping":k?"Simon to confirm":"Not reached"),
-    "Damper test: "+(labSummary||"Not played"), "",
+    "Set-up game: "+(labSummary||"Not played"), "",
     "Message: "+(f.message.value||"None")
   ];
   const btn=f.querySelector("button[type=submit]"), err=$("sendError"), label=btn.textContent;
@@ -1217,8 +1210,8 @@ $("sendForm").addEventListener("submit",e=>{
 $("ledger").innerHTML=Object.values(KITS).map(k=>`<tr><td><a href="${k.url}">${k.name}</a>${k.note?`<small class="ledger-note">${k.note}</small>`:""}</td><td class="hide-sm">${k.adj}</td><td class="num">£${k.price.toLocaleString("en-GB")}</td></tr>`).join("");
 
 /* Start */
-function boot(){ try{ gl=window.Axle3D?Axle3D.init($("cvGL")):null; }catch(e){ gl=null; } if(!gl){ $("cvGL").style.display="none"; document.documentElement.classList.add("no3d"); } renderSymptom(); renderSpec(); labReset(); showQ(0); const m=/^#step-([1-4])(?:&car=(.+))?$/.exec(location.hash); if(m&&m[2]){ const i=[...document.querySelectorAll("#f-chassis input")].find(x=>x.value===decodeURIComponent(m[2])); if(i){ i.checked=true; S.chassis=i.value; renderSpec(); } } if(m) go(+m[1],false); else go(1,false); if(reduce){ playing=false; $("pause").textContent="Play"; pos=worstMoment(synth(SYMPTOMS.skip.lb,SYMPTOMS.skip.click),runFor().road); paint(); } else { startSweep(); paint(); start(); } }
-window.__t={synth,stateOf,ratingFor,BALANCED,seek:v=>{pos=v;paint()},pause:()=>{playing=false},wipe:v=>{sweep=null;setWipe(v);paint()},go,has3D:()=>!!gl,orbit,settle:()=>{for(let i=0;i<300;i++)stepCam(50);paint()},worst:()=>worstMoment(synth(SYMPTOMS[symptom].lb,SYMPTOMS[symptom].click),runFor().road)};
+function boot(){ try{ gl=window.Axle3D?Axle3D.init($("cvGL")):null; }catch(e){ gl=null; } if(!gl){ $("cvGL").style.display="none"; document.documentElement.classList.add("no3d"); } renderSpec(); tryRender(); showQ(0); const m=/^#step-([1-4])(?:&car=(.+))?$/.exec(location.hash); if(m&&m[2]){ const i=[...document.querySelectorAll("#f-chassis input")].find(x=>x.value===decodeURIComponent(m[2])); if(i){ i.checked=true; S.chassis=i.value; renderSpec(); } } if(m){ go(+m[1],false); scrollTo({top:scrollY+$("hero").getBoundingClientRect().top-68,behavior:"instant"}); } else go(1,false); if(reduce){ playing=false; $("pause").textContent="Play"; pos=worstMoment(synth(T.lb,T.click),runFor().road); paint(); } else { paint(); start(); } }
+window.__t={synth,stateOf,T,seek:v=>{pos=v;paint()},go,has3D:()=>!!gl,settle:()=>{for(let i=0;i<300;i++)stepCam(50);paint()}};
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(boot);
 
 </script>

@@ -20,11 +20,11 @@ function studioEnv(r){
 
 function init(canvas){
   let R;
-  try{ R=new T.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"}); }catch(e){ return null; }
+  try{ R=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:"high-performance"}); }catch(e){ return null; }
   if(!R.getContext()) return null;
   R.outputColorSpace=T.SRGBColorSpace; R.toneMapping=T.ACESFilmicToneMapping; R.toneMappingExposure=1.1;
   R.shadowMap.enabled=true; R.shadowMap.type=T.PCFSoftShadowMap; R.setScissorTest(true);
-  const S=new T.Scene(), BG=0x0a0a0a; S.background=new T.Color(BG); S.fog=new T.Fog(BG,3.4,7.2); S.environment=studioEnv(R);
+  const S=new T.Scene(), BG=0x0a0a0a; R.setClearColor(0,0); S.fog=new T.Fog(BG,3.4,7.2); S.environment=studioEnv(R);
   const C=new T.PerspectiveCamera(26,1,.05,30);
   const key=new T.DirectionalLight(0xfff6ea,2.4); key.position.set(-1.6,3.6,2.8); key.castShadow=true; key.shadow.mapSize.set(1536,1536);
   Object.assign(key.shadow.camera,{left:-1.5,right:1.5,top:1.5,bottom:-1.5,near:.5,far:9}); key.shadow.bias=-.0006; key.shadow.radius=5; S.add(key);
@@ -59,9 +59,11 @@ function init(canvas){
   /* road: its own surface, moved under the car */
   const roadTex=canvasTex(512,512,(g,w,h)=>{ g.fillStyle="#3b3e3b"; g.fillRect(0,0,w,h); for(let i=0;i<26000;i++){ const b=30+Math.random()*62|0; g.fillStyle=`rgb(${b},${b},${b})`; g.fillRect(Math.random()*w,Math.random()*h,1.6,1.6); } });
   roadTex.repeat.set(5,8);
-  const roadG=new T.PlaneGeometry(6,9.6,60,96); roadG.rotateX(-Math.PI/2);
-  const road=new T.Mesh(roadG,new T.MeshStandardMaterial({map:roadTex,color:0x565856,roughness:.95,metalness:0})); road.receiveShadow=true; S.add(road);
+  const roadG=new T.PlaneGeometry(6,9.6,40,240); roadG.rotateX(-Math.PI/2);
+  const road=new T.Mesh(roadG,new T.MeshStandardMaterial({map:roadTex,color:0x565856,roughness:.95,metalness:0,vertexColors:true,transparent:true})); road.receiveShadow=true; S.add(road);
   const rp=roadG.attributes.position;
+  /* the bumps are painted, so they can be seen coming */
+  const rc=new T.BufferAttribute(new Float32Array(rp.count*4),4); roadG.setAttribute("color",rc);
 
   /* chassis */
   const chassis=new T.Group(); S.add(chassis);
@@ -118,6 +120,10 @@ function init(canvas){
     return c;
   }
   const corners=[makeCorner(-1),makeCorner(1)];
+  /* a quarter car: everything but the road is cut off inboard of the right-hand corner */
+  R.localClippingEnabled=true;
+  const cutAt=[new T.Plane(v(1,0,0),-.165),new T.Plane(v(0,0,1),.4)];
+  S.traverse(m=>{ if(m.isMesh&&m!==road){ m.material.clippingPlanes=cutAt; m.material.clipShadows=true; m.material.side=T.DoubleSide; } });
   const Q=new T.Quaternion(), tmp=new T.Vector3();
 
   function pose(data,i,iL,road,pos){
@@ -157,9 +163,9 @@ function init(canvas){
     for(let k=0;k<rp.count;k++){
       const x=rp.getX(k), z=rp.getZ(k), t=Math.max(0,Math.min(1,(x+.35)/.7)), a=Math.round(z*ROAD_K);
       const hR=road[(((idx+a)%n)+n)%n], hL=road[(((idx+iLoff*2+a)%n)+n)%n];
-      rp.setY(k,(hL+(hR-hL)*t)*MAG);
+      const hh=hL+(hR-hL)*t, p=Math.max(0,Math.min(1,(hh-.004)/.01)); rp.setY(k,hh*MAG); const e=Math.max(0,Math.min(1,(1-Math.hypot((x-.5)/1.5,z/2.5))/.6)); rc.setXYZW(k,1+p*9,1+p*8,1+p*5,e*e*(3-2*e));
     }
-    rp.needsUpdate=true; roadG.computeVertexNormals();
+    rp.needsUpdate=rc.needsUpdate=true; roadG.computeVertexNormals();
     roadTex.offset.y=(pos*2/ROAD_K)/9.6*8%1;
   }
 
@@ -172,6 +178,8 @@ function init(canvas){
       corners.forEach(c=>{ c.knob1.visible=!!k&&k.knobs>0; c.knob2.visible=!!k&&k.knobs>1; });
       reservoirs.forEach(r=>r.visible=!!k&&k.reservoir); },
     scan(t){ scanT=t; },
+    /* where a part of the right-hand corner is on screen */
+    spot(part){ const c=corners[1]; if(part==="hub"){ tmp.copy(c.wheel.position).project(C); return {x:(tmp.x+1)/2*W,y:(1-tmp.y)/2*H}; } tmp.copy(part==="spring"?c.perchB.position:c.body.position); if(part==="spring") tmp.lerp(c.perchT.position,.45); tmp.project(C); return {x:(tmp.x+1)/2*W,y:(1-tmp.y)/2*H}; },
     /* A slower device gets fewer pixels and no moving shadows. */
     lighten(){ R.shadowMap.autoUpdate=false; key.castShadow=false; api.maxDpr=1; R.setPixelRatio(1); D=1; R.setSize(W,H,false); },
     /* view: {az,el,dist,tx,ty,tz,sx,fit}. fit is the width in metres to fill roomW; sx is where the target sits on screen */
@@ -194,7 +202,7 @@ function init(canvas){
         const offs=pose(l.data,i,iL,road,pos), sc=kit?kit.spring:l.col; M.spring.color.set(sc); M.spring.emissive.set(sc); M.spring.emissiveIntensity=kit?.05:.3;
         const x=Math.round(l.a), wd=Math.round(l.b-l.a); if(wd<=0) return;
         R.setScissor(x,0,wd,H); R.setViewport(0,0,W,H); R.render(S,C);
-        offs.forEach(o=>{ if(!o.on) return; tmp.copy(o.p).project(C); marks.push({x:(tmp.x+1)/2*W,y:(1-tmp.y)/2*H,sg:o.sg,a:l.a,b:l.b}); });
+        offs.forEach(o=>{ if(!o.on||o.sg<0) return; tmp.copy(o.p).project(C); marks.push({x:(tmp.x+1)/2*W,y:(1-tmp.y)/2*H,sg:o.sg,a:l.a,b:l.b}); });
       });
       return marks;
     }
